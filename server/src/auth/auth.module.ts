@@ -11,8 +11,8 @@ import { JwtStrategy } from './strategies/jwt.strategy';
     UsersModule,
     PassportModule,
     JwtModule.register({
-      secret: 'studio-ecommerce-secret-key-2026',
-      signOptions: { expiresIn: '7d' },
+      secret: process.env.JWT_SECRET || 'studio-ecommerce-secret-key-2026',
+      signOptions: { expiresIn: (process.env.JWT_EXPIRES_IN as any) || '7d' },
     }),
   ],
   providers: [AuthService, JwtStrategy],

@@ -21,7 +21,9 @@ import { SeedModule } from './seed/seed.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb+srv://gowthamvetriii:gowtham@cluster0.8iqj7nk.mongodb.net/?appName=Cluster0'),
+    MongooseModule.forRoot(
+      process.env.MONGODB_URI || 'mongodb+srv://gowthamvetriii:gowtham@cluster0.8iqj7nk.mongodb.net/?appName=Cluster0'
+    ),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'uploads'),
       serveRoot: '/uploads',

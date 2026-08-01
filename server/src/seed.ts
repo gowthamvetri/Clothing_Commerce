@@ -5,7 +5,7 @@ import { CategorySchema } from './categories/schemas/category.schema';
 import { ProductSchema } from './products/schemas/product.schema';
 import { BannerSchema } from './banners/schemas/banner.schema';
 
-const MONGO_URI = 'mongodb+srv://gowthamvetriii:gowtham@cluster0.8iqj7nk.mongodb.net/?appName=Cluster0';
+const MONGO_URI = process.env.MONGODB_URI || 'mongodb+srv://gowthamvetriii:gowtham@cluster0.8iqj7nk.mongodb.net/?appName=Cluster0';
 
 async function seed() {
   try {

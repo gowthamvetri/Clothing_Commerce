@@ -9,7 +9,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: 'studio-ecommerce-secret-key-2026',
+      secretOrKey: process.env.JWT_SECRET || 'studio-ecommerce-secret-key-2026',
     });
   }
   async validate(payload: any) {
