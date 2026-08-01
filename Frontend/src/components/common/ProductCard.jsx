@@ -14,7 +14,7 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="group bg-white border-2 border-black rounded-[24px] overflow-hidden hover:-translate-y-1 hover:shadow-brutal transition-all duration-300 flex flex-col h-full"
+      className="group bg-white border border-slate-200 rounded-[24px] overflow-hidden hover:-translate-y-1 hover:shadow-sm transition-all duration-300 flex flex-col h-full"
     >
       <Link to={`/product/${product._id}`} className="block border-b-2 border-black relative">
         <div className="relative aspect-square overflow-hidden bg-surface-container-lowest">
@@ -61,14 +61,14 @@ export default function ProductCard({ product, onAddToCart, onToggleWishlist, is
           <div className="flex items-center gap-2">
             <button
               onClick={(e) => { e.preventDefault(); onToggleWishlist?.(product); }}
-              className="p-2.5 rounded-full border-2 border-black hover:bg-secondary-container hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-on-surface transition-all active:translate-y-0 active:shadow-none bg-white"
+              className="p-2.5 rounded-full border border-slate-200 hover:bg-secondary-container hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-on-surface transition-all active:translate-y-0 active:shadow-none bg-white"
             >
               {isWishlisted ? <HiHeart className="w-5 h-5 text-error" /> : <HiOutlineHeart className="w-5 h-5 text-black" />}
             </button>
             <button
               onClick={(e) => { e.preventDefault(); onAddToCart?.(product); }}
               disabled={product.stock <= 0}
-              className="p-2.5 rounded-full border-2 border-black bg-primary-container text-black hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-y-0 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="p-2.5 rounded-full border border-slate-200 bg-primary-container text-black hover:-translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-y-0 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <HiOutlineShoppingBag className="w-5 h-5" />
             </button>

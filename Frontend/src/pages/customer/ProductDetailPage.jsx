@@ -183,7 +183,7 @@ const ProductDetailPage = () => {
               </div>
             </div>
 
-            <p className="text-gray-300 leading-relaxed text-lg border-y border-2 border-black py-6">
+            <p className="text-gray-300 leading-relaxed text-lg border-y border border-slate-200 py-6">
               {product.description}
             </p>
 
@@ -199,7 +199,7 @@ const ProductDetailPage = () => {
                       <button
                         key={size}
                         onClick={() => setSelectedSize(size)}
-                        className={`w-12 h-12 rounded-lg flex items-center justify-center font-medium transition-all ${selectedSize === size ? 'bg-primary-600 text-on-surface shadow-[0_0_15px_rgba(var(--primary-500),0.5)]' : 'bg-white text-gray-300 hover:bg-surface-container border border-2 border-black'}`}
+                        className={`w-12 h-12 rounded-lg flex items-center justify-center font-medium transition-all ${selectedSize === size ? 'bg-primary-600 text-on-surface shadow-[0_0_15px_rgba(var(--primary-500),0.5)]' : 'bg-white text-gray-300 hover:bg-surface-container border border-slate-200'}`}
                       >
                         {size}
                       </button>
@@ -230,7 +230,7 @@ const ProductDetailPage = () => {
 
             {/* Actions */}
             <div className="pt-6 flex flex-wrap gap-4">
-              <div className="flex items-center bg-white rounded-xl p-1 border border-2 border-black h-[52px]">
+              <div className="flex items-center bg-white rounded-xl p-1 border border-slate-200 h-[52px]">
                 <button 
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   className="w-10 h-full flex items-center justify-center text-gray-400 hover:text-on-surface"
@@ -258,7 +258,7 @@ const ProductDetailPage = () => {
 
               <button 
                 onClick={handleAddToWishlist}
-                className="w-[52px] h-[52px] flex items-center justify-center rounded-xl bg-white border border-2 border-black text-gray-400 hover:text-red-400 hover:border-red-400/50 hover:bg-red-400/10 transition-all"
+                className="w-[52px] h-[52px] flex items-center justify-center rounded-xl bg-white border border-slate-200 text-gray-400 hover:text-red-400 hover:border-red-400/50 hover:bg-red-400/10 transition-all"
                 title="Add to Wishlist"
               >
                 <HiOutlineHeart className="w-6 h-6" />
@@ -274,11 +274,11 @@ const ProductDetailPage = () => {
 
         {/* Reviews Section */}
         <div className="mt-24">
-          <h2 className="text-2xl font-bold mb-8 text-on-surface border-b border-2 border-black pb-4">Customer Reviews</h2>
+          <h2 className="text-2xl font-bold mb-8 text-on-surface border-b border-slate-200 pb-4">Customer Reviews</h2>
           {reviews.length > 0 ? (
             <div className="grid md:grid-cols-2 gap-6">
               {reviews.map(review => (
-                <div key={review._id} className="glass-card p-6 rounded-2xl border border-2 border-black">
+                <div key={review._id} className="glass-card p-6 rounded-2xl border border-slate-200">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="w-10 h-10 bg-surface-container rounded-full flex items-center justify-center text-primary-400 font-bold">
                       {review.user?.name?.charAt(0) || 'U'}

@@ -85,7 +85,7 @@ const LoginPage = () => {
                 type="checkbox"
                 id="remember"
                 {...register('remember')}
-                className="h-4 w-4 rounded border-2 border-black bg-white text-primary-500 focus:ring-primary-500"
+                className="h-4 w-4 rounded border border-slate-200 bg-white text-primary-500 focus:ring-primary-500"
               />
               <label htmlFor="remember" className="ml-2 block text-sm text-gray-300">
                 Remember me

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-2 border-black mt-auto">
+    <footer className="bg-white border-t border-slate-200 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
@@ -19,7 +19,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               {['Twitter', 'Instagram', 'Facebook'].map((s) => (
-                <a key={s} href="#" className="w-9 h-9 rounded-lg bg-white/50 border border-2 border-black flex items-center justify-center text-on-surface-variant hover:text-primary-400 hover:border-primary-500/30 transition-all text-xs font-medium">
+                <a key={s} href="#" className="w-9 h-9 rounded-lg bg-white/50 border border-slate-200 flex items-center justify-center text-on-surface-variant hover:text-primary-400 hover:border-primary-500/30 transition-all text-xs font-medium">
                   {s[0]}
                 </a>
               ))}
@@ -70,14 +70,14 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Your email"
-                className="flex-1 px-3 py-2 bg-white/50 border border-2 border-black rounded-lg text-sm text-on-surface-variant placeholder-on-surface-variant focus:outline-none focus:border-primary-500/50"
+                className="flex-1 px-3 py-2 bg-white/50 border border-slate-200 rounded-lg text-sm text-on-surface-variant placeholder-on-surface-variant focus:outline-none focus:border-primary-500/50"
               />
               <button className="btn-primary !py-2 !px-4 text-sm">Join</button>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-2 border-black mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="border-t border-slate-200 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-on-surface-variant text-sm">© 2026 StudioCommerce. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span className="text-on-surface-variant text-xs">We accept:</span>

@@ -119,7 +119,7 @@ const WishlistPage = () => {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="glass-card rounded-2xl overflow-hidden border border-2 border-black group"
+                  className="glass-card rounded-2xl overflow-hidden border border-slate-200 group"
                 >
                   <div className="relative aspect-square overflow-hidden bg-white">
                     <img 

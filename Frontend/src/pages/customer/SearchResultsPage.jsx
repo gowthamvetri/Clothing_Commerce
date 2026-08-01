@@ -70,7 +70,7 @@ const SearchResultsPage = () => {
       <div className="page-container">
         
         {/* Search Header */}
-        <div className="mb-10 border-b border-2 border-black pb-8">
+        <div className="mb-10 border-b border-slate-200 pb-8">
           <h1 className="text-3xl font-bold text-on-surface flex items-center gap-3">
             <HiOutlineMagnifyingGlass className="text-primary-500" />
             Search Results
@@ -92,7 +92,7 @@ const SearchResultsPage = () => {
           ) : products.length > 0 ? (
             <>
               {/* Toolbar */}
-              <div className="flex justify-between items-center mb-8 bg-white p-4 rounded-xl border border-2 border-black">
+              <div className="flex justify-between items-center mb-8 bg-white p-4 rounded-xl border border-slate-200">
                 <span className="text-sm text-gray-400">
                   Page {currentPage} of {totalPages}
                 </span>
@@ -103,7 +103,7 @@ const SearchResultsPage = () => {
                     id="sort"
                     value={currentSort}
                     onChange={handleSortChange}
-                    className="bg-white border border-2 border-black rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-primary-500 text-on-surface"
+                    className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-primary-500 text-on-surface"
                   >
                     <option value="-createdAt">Newest Arrivals</option>
                     <option value="price">Price: Low to High</option>

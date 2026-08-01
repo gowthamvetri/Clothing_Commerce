@@ -101,7 +101,7 @@ const FAQPage = () => {
               placeholder="Search for answers..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-2 border-black rounded-full py-4 pl-12 pr-6 text-on-surface focus:outline-none focus:border-primary-500 transition-colors"
+              className="w-full bg-white border border-slate-200 rounded-full py-4 pl-12 pr-6 text-on-surface focus:outline-none focus:border-primary-500 transition-colors"
             />
           </motion.div>
         </div>
@@ -128,7 +128,7 @@ const FAQPage = () => {
           {filteredFaqs.length > 0 ? (
             filteredFaqs.map((category) => (
               <div key={category.category} className="mb-8">
-                <h2 className="text-2xl font-bold text-on-surface mb-6 border-b border-2 border-black pb-2">
+                <h2 className="text-2xl font-bold text-on-surface mb-6 border-b border-slate-200 pb-2">
                   {category.category}
                 </h2>
                 <div className="space-y-4">
@@ -161,7 +161,7 @@ const FAQPage = () => {
                               transition={{ duration: 0.3 }}
                               className="overflow-hidden"
                             >
-                              <div className="px-6 pb-5 text-on-surface-variant leading-relaxed border-t border-2 border-black/50 pt-4">
+                              <div className="px-6 pb-5 text-on-surface-variant leading-relaxed border-t border-slate-200/50 pt-4">
                                 {item.a}
                               </div>
                             </motion.div>

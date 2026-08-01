@@ -40,7 +40,7 @@ const OrderConfirmationPage = () => {
     <div className="page-container min-h-screen pt-24 pb-12 bg-background">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="glass-card rounded-3xl p-8 sm:p-12 border border-2 border-black shadow-2xl relative overflow-hidden text-center mb-8">
+        <div className="glass-card rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-2xl relative overflow-hidden text-center mb-8">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-success-500 to-primary-500" />
           
           <motion.div
@@ -95,8 +95,8 @@ const OrderConfirmationPage = () => {
           transition={{ delay: 0.6 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-6"
         >
-          <div className="glass-card rounded-2xl p-6 border border-2 border-black">
-            <h3 className="text-lg font-semibold text-on-surface mb-4 border-b border-2 border-black pb-3">
+          <div className="glass-card rounded-2xl p-6 border border-slate-200">
+            <h3 className="text-lg font-semibold text-on-surface mb-4 border-b border-slate-200 pb-3">
               Shipping Address
             </h3>
             <div className="text-on-surface-variant space-y-1">
@@ -109,8 +109,8 @@ const OrderConfirmationPage = () => {
             </div>
           </div>
 
-          <div className="glass-card rounded-2xl p-6 border border-2 border-black">
-            <h3 className="text-lg font-semibold text-on-surface mb-4 border-b border-2 border-black pb-3">
+          <div className="glass-card rounded-2xl p-6 border border-slate-200">
+            <h3 className="text-lg font-semibold text-on-surface mb-4 border-b border-slate-200 pb-3">
               Order Summary
             </h3>
             <div className="space-y-3 text-sm">
@@ -134,7 +134,7 @@ const OrderConfirmationPage = () => {
                   {order.shippingPrice === 0 ? <span className="text-success-400">Free</span> : `₹${order.shippingPrice?.toLocaleString('en-IN')}`}
                 </span>
               </div>
-              <div className="pt-3 border-t border-2 border-black flex justify-between items-center">
+              <div className="pt-3 border-t border-slate-200 flex justify-between items-center">
                 <span className="text-base font-bold text-on-surface">Total Amount</span>
                 <span className="text-xl font-bold text-primary-400">₹{order.totalPrice?.toLocaleString('en-IN')}</span>
               </div>

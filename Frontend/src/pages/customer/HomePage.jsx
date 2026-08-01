@@ -218,7 +218,7 @@ const HomePage = () => {
           whileInView="visible"
           viewport={{ once: true }}
           variants={fadeInUp}
-          className="glass-card rounded-3xl p-8 md:p-16 text-center border border-2 border-black relative overflow-hidden"
+          className="glass-card rounded-3xl p-8 md:p-16 text-center border border-slate-200 relative overflow-hidden"
         >
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-600/20 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl"></div>
@@ -231,7 +231,7 @@ const HomePage = () => {
                 type="email" 
                 placeholder="Enter your email" 
                 required
-                className="input-field flex-grow rounded-xl bg-white border-2 border-black"
+                className="input-field flex-grow rounded-xl bg-white border border-slate-200"
               />
               <button type="submit" className="btn-primary rounded-xl px-6 py-3 whitespace-nowrap">
                 Subscribe

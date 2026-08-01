@@ -81,14 +81,14 @@ const ProfilePage = () => {
           {/* Profile Overview Card */}
           <div className="glass-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4">
             <div className="relative group">
-              <div className="w-24 h-24 rounded-full bg-primary-600 flex items-center justify-center text-3xl font-bold text-on-surface overflow-hidden shadow-lg border-2 border-2 border-black">
+              <div className="w-24 h-24 rounded-full bg-primary-600 flex items-center justify-center text-3xl font-bold text-on-surface overflow-hidden shadow-lg border-2 border border-slate-200">
                 {user?.avatar ? (
                   <img src={user.avatar.startsWith('http') ? user.avatar : `http://localhost:3001${user.avatar}`} alt="Profile" className="w-full h-full object-cover" />
                 ) : (
                   <span>{initials}</span>
                 )}
               </div>
-              <button className="absolute bottom-0 right-0 p-2 bg-white rounded-full border border-2 border-black text-gray-300 hover:text-on-surface hover:bg-surface-container transition-colors">
+              <button className="absolute bottom-0 right-0 p-2 bg-white rounded-full border border-slate-200 text-gray-300 hover:text-on-surface hover:bg-surface-container transition-colors">
                 <HiCamera className="w-4 h-4" />
               </button>
             </div>
@@ -96,7 +96,7 @@ const ProfilePage = () => {
               <h3 className="text-xl font-bold text-on-surface">{user?.name}</h3>
               <p className="text-gray-400 text-sm">{user?.email}</p>
             </div>
-            <div className="w-full pt-4 border-t border-2 border-black mt-4">
+            <div className="w-full pt-4 border-t border-slate-200 mt-4">
               <div className="flex justify-between text-sm text-gray-400 mb-2">
                 <span>Account Status</span>
                 <span className="text-green-400">Active</span>

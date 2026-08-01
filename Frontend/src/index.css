@@ -41,103 +41,100 @@
 }
 
 @layer components {
-  /* Organic Shapes & Neo-Brutalist Cards */
+  /* Organic Shapes & Modern Elevated Cards */
   .glass-card, .brutal-card {
-    @apply bg-white border-2 border-black rounded-[24px] shadow-none overflow-hidden transition-all duration-300;
+    @apply bg-white border border-slate-200/80 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden;
   }
   
   .glass-card:hover, .brutal-card:hover {
-    @apply shadow-brutal -translate-y-1;
+    @apply -translate-y-0.5;
   }
 
   /* Text & Labels */
   .gradient-text {
-    @apply text-on-surface; /* No gradient in Neo-brutalism, bold black instead */
+    @apply text-primary font-bold;
   }
 
   .label-text {
-    @apply font-label text-on-surface-variant font-bold tracking-wide text-sm uppercase;
+    @apply font-label text-slate-500 font-semibold tracking-wide text-xs uppercase;
   }
 
   /* Buttons */
   .btn-primary {
-    @apply bg-primary-container text-black font-extrabold py-3 px-8 rounded-full border-2 border-black
-           shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]
-           active:translate-y-1 active:shadow-none transition-all duration-200 
-           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+    @apply bg-primary hover:opacity-90 text-white font-bold py-2.5 px-6 rounded-xl border border-primary
+           shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 
+           disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply bg-white text-black font-extrabold py-3 px-8 rounded-full border-2 border-black
-           shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:bg-surface-container transition-all duration-200 
-           active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply bg-white hover:bg-slate-50 text-slate-800 font-bold py-2.5 px-6 rounded-xl border border-slate-300
+           shadow-sm hover:shadow transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-danger {
-    @apply bg-error-container text-on-error-container font-extrabold py-3 px-8 rounded-full border-2 border-black
-           shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]
-           active:translate-y-1 active:shadow-none transition-all duration-200;
+    @apply bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-xl border border-red-600
+           shadow-sm hover:shadow transition-all duration-200 active:scale-95;
   }
 
   .btn-ghost {
-    @apply bg-transparent hover:bg-surface-container text-on-surface font-extrabold py-3 px-8 
-           rounded-full transition-all duration-200;
+    @apply bg-transparent hover:bg-slate-100 text-slate-700 font-bold py-2.5 px-6 
+           rounded-xl transition-all duration-200;
   }
 
   /* Inputs */
   .input-field {
-    @apply w-full bg-white border-2 border-black rounded-xl px-4 py-3 
-           text-on-surface placeholder-on-surface-variant font-label transition-all duration-200
-           focus:outline-none focus:border-primary-container focus:shadow-[4px_4px_0px_0px_rgba(46,204,113,1)] focus:ring-0;
+    @apply w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 
+           text-slate-900 placeholder-slate-400 font-sans transition-all duration-200
+           focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20;
   }
 
   /* Badges */
   .badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold font-label border-2 border-black uppercase tracking-wider;
+    @apply inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider border border-transparent;
   }
 
   .badge-primary {
-    @apply bg-primary-container text-black;
+    @apply bg-primary/10 text-primary border-primary/20;
   }
 
   .badge-success {
-    @apply bg-primary text-white;
+    @apply bg-emerald-50 text-emerald-700 border-emerald-200;
   }
 
   .badge-warning {
-    @apply bg-secondary-container text-black;
+    @apply bg-amber-50 text-amber-700 border-amber-200;
   }
 
   .badge-danger {
-    @apply bg-error-container text-on-error-container;
+    @apply bg-red-50 text-red-700 border-red-200;
   }
 
   /* Skeleton loading */
   .skeleton {
-    @apply bg-surface-high rounded-xl animate-pulse;
+    @apply bg-slate-200 rounded-xl animate-pulse;
   }
 
   /* Page container */
   .page-container {
-    @apply w-full mx-auto px-[24px] lg:px-[40px] py-[40px] md:max-w-7xl;
+    @apply w-full mx-auto px-[24px] lg:px-[40px] py-[32px] md:max-w-7xl;
   }
 
   /* Section heading */
   .section-heading {
-    @apply text-3xl md:text-5xl font-black text-on-surface mb-6 tracking-tight;
+    @apply text-2xl md:text-4xl font-extrabold text-slate-900 mb-6 tracking-tight;
   }
 
   /* Admin table */
   .admin-table {
-    @apply w-full border-collapse border-2 border-black bg-white rounded-xl overflow-hidden;
+    @apply w-full border-collapse border border-slate-200 bg-white rounded-xl overflow-hidden shadow-sm;
   }
   .admin-table th {
-    @apply px-4 py-4 text-left font-label font-bold text-on-surface uppercase tracking-wider border-b-2 border-black bg-surface-low;
+    @apply px-4 py-3.5 text-left text-xs font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200 bg-slate-50;
   }
   .admin-table td {
-    @apply px-4 py-4 text-sm text-on-surface-variant border-b border-surface-high font-sans font-medium;
+    @apply px-4 py-3.5 text-sm text-slate-700 border-b border-slate-100 font-medium;
   }
   .admin-table tbody tr {
-    @apply hover:bg-surface-container transition-colors;
+    @apply hover:bg-slate-50/80 transition-colors;
   }
 }

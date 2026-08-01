@@ -118,7 +118,7 @@ const CategoriesPage = () => {
             ))}
           </motion.div>
         ) : (
-          <div className="text-center py-20 bg-white rounded-2xl border border-2 border-black">
+          <div className="text-center py-20 bg-white rounded-2xl border border-slate-200">
             <h3 className="text-2xl font-bold text-on-surface mb-2">No Categories Found</h3>
             <p className="text-gray-400 mb-6">Check back later for exciting new collections.</p>
             <Link to="/shop" className="btn-primary px-6 py-2 rounded-lg">Browse All Products</Link>

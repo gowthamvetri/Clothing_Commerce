@@ -70,19 +70,19 @@ const ShippingPolicyPage = () => {
           <div className="overflow-x-auto mb-10">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-2 border-black text-on-surface-variant">
+                <tr className="border-b border-slate-200 text-on-surface-variant">
                   <th className="py-4 px-4 font-semibold">Shipping Method</th>
                   <th className="py-4 px-4 font-semibold">Estimated Delivery Time</th>
                   <th className="py-4 px-4 font-semibold">Cost</th>
                 </tr>
               </thead>
               <tbody className="text-on-surface">
-                <tr className="border-b border-2 border-black/50 hover:bg-white/20">
+                <tr className="border-b border-slate-200/50 hover:bg-white/20">
                   <td className="py-4 px-4">Standard Shipping</td>
                   <td className="py-4 px-4 text-on-surface-variant">3-5 Business Days</td>
                   <td className="py-4 px-4">₹99 (Free over ₹999)</td>
                 </tr>
-                <tr className="border-b border-2 border-black/50 hover:bg-white/20">
+                <tr className="border-b border-slate-200/50 hover:bg-white/20">
                   <td className="py-4 px-4">Express Shipping</td>
                   <td className="py-4 px-4 text-on-surface-variant">1-2 Business Days</td>
                   <td className="py-4 px-4">₹199</td>

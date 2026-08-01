@@ -162,8 +162,8 @@ const CheckoutPage = () => {
                 <div 
                   className={`w-12 h-12 rounded-full flex items-center justify-center border-4 ${
                     currentStep >= step.id 
-                      ? 'bg-primary-500 border-2 border-black text-on-surface' 
-                      : 'bg-white border-2 border-black text-on-surface-variant'
+                      ? 'bg-primary-500 border border-slate-200 text-on-surface' 
+                      : 'bg-white border border-slate-200 text-on-surface-variant'
                   } transition-colors duration-300 z-10`}
                 >
                   {currentStep > step.id ? <HiCheck className="w-6 h-6" /> : <step.icon className="w-6 h-6" />}
@@ -179,7 +179,7 @@ const CheckoutPage = () => {
         </div>
 
         {/* Content */}
-        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-2 border-black shadow-2xl">
+        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-2xl">
           <form onSubmit={handleSubmit(currentStep === 3 ? handlePlaceOrder : onAddressSubmit)}>
             <AnimatePresence mode="wait">
               
@@ -205,7 +205,7 @@ const CheckoutPage = () => {
                             className={`p-4 rounded-xl border cursor-pointer transition-all ${
                               selectedAddressId === addr._id 
                                 ? 'border-primary-500 bg-primary-500/10' 
-                                : 'border-2 border-black hover:border-on-surface-variant bg-white/50'
+                                : 'border border-slate-200 hover:border-on-surface-variant bg-white/50'
                             }`}
                           >
                             <p className="font-semibold text-on-surface">{addr.fullName}</p>
@@ -327,7 +327,7 @@ const CheckoutPage = () => {
                         className={`flex items-center p-5 rounded-xl border cursor-pointer transition-all ${
                           paymentMethod === method 
                             ? 'border-primary-500 bg-primary-500/10' 
-                            : 'border-2 border-black bg-white/50 hover:border-on-surface-variant'
+                            : 'border border-slate-200 bg-white/50 hover:border-on-surface-variant'
                         }`}
                       >
                         <input 
@@ -336,7 +336,7 @@ const CheckoutPage = () => {
                           value={method}
                           checked={paymentMethod === method}
                           onChange={(e) => setPaymentMethod(e.target.value)}
-                          className="w-5 h-5 text-primary-500 bg-white border-2 border-black focus:ring-primary-500 focus:ring-offset-background"
+                          className="w-5 h-5 text-primary-500 bg-white border border-slate-200 focus:ring-primary-500 focus:ring-offset-background"
                         />
                         <span className="ml-4 text-lg font-medium text-on-surface">
                           {method === 'Card' ? 'Credit / Debit Card' : method === 'UPI' ? 'UPI Payment' : 'Cash on Delivery'}
@@ -375,7 +375,7 @@ const CheckoutPage = () => {
                 >
                   <h2 className="text-2xl font-bold text-on-surface mb-6">Review Your Order</h2>
                   
-                  <div className="bg-white/50 rounded-2xl p-6 border border-2 border-black">
+                  <div className="bg-white/50 rounded-2xl p-6 border border-slate-200">
                     <h3 className="text-lg font-semibold text-on-surface mb-4">Order Items</h3>
                     <div className="space-y-4">
                       {items.map(item => (
@@ -396,7 +396,7 @@ const CheckoutPage = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="bg-white/50 rounded-2xl p-6 border border-2 border-black">
+                    <div className="bg-white/50 rounded-2xl p-6 border border-slate-200">
                       <h3 className="text-lg font-semibold text-on-surface mb-3">Shipping Details</h3>
                       <div className="text-on-surface-variant text-sm space-y-1">
                         {/* We use getValues() to display the form data we collected */}
@@ -405,7 +405,7 @@ const CheckoutPage = () => {
                       </div>
                     </div>
 
-                    <div className="bg-white/50 rounded-2xl p-6 border border-2 border-black">
+                    <div className="bg-white/50 rounded-2xl p-6 border border-slate-200">
                       <h3 className="text-lg font-semibold text-on-surface mb-3">Order Summary</h3>
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between text-on-surface-variant">
@@ -422,7 +422,7 @@ const CheckoutPage = () => {
                           <span>Shipping</span>
                           <span>{shipping === 0 ? 'Free' : `₹${shipping.toLocaleString('en-IN')}`}</span>
                         </div>
-                        <div className="pt-3 border-t border-2 border-black flex justify-between items-center">
+                        <div className="pt-3 border-t border-slate-200 flex justify-between items-center">
                           <span className="text-base font-bold text-on-surface">Total Amount</span>
                           <span className="text-xl font-bold text-primary-400">₹{finalTotal.toLocaleString('en-IN')}</span>
                         </div>

@@ -100,7 +100,7 @@ const UserRoleManagementPage = () => {
           <div className="overflow-x-auto">
             <table className="admin-table w-full text-left border-collapse">
               <thead>
-                <tr className="bg-white/50 border-b border-2 border-black">
+                <tr className="bg-white/50 border-b border-slate-200">
                   <th className="p-4 font-semibold text-on-surface-variant">User Details</th>
                   <th className="p-4 font-semibold text-on-surface-variant">Current Role</th>
                   <th className="p-4 font-semibold text-on-surface-variant">Status</th>
@@ -111,7 +111,7 @@ const UserRoleManagementPage = () => {
                 {filteredUsers.length === 0 ? (
                   <tr><td colSpan="4" className="p-8 text-center text-on-surface-variant">No users found.</td></tr>
                 ) : filteredUsers.map((user) => (
-                  <tr key={user._id} className="border-b border-2 border-black hover:bg-white/30 transition-colors">
+                  <tr key={user._id} className="border-b border-slate-200 hover:bg-white/30 transition-colors">
                     <td className="p-4">
                       <div className="font-medium text-on-surface">{user.name}</div>
                       <div className="text-sm text-on-surface-variant">{user.email}</div>

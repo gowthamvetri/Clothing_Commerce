@@ -480,7 +480,7 @@ export function TShirtDesigner() {
           <div className="toolbar-divider" />
           <button className="tb danger" onClick={doDelete} title="Delete">{ICO.delete}</button>
           <div className="toolbar-divider" />
-          <div className="view-toggle border-2 border-black rounded-lg">
+          <div className="view-toggle border border-slate-200 rounded-lg">
             <button className={`tb ${view === 'front' ? 'bg-primary text-white' : ''}`} onClick={() => switchView('front')}>Front</button>
           </div>
         </div>
@@ -514,7 +514,7 @@ export function TShirtDesigner() {
                 <div className="section-title">Color</div>
                 <div className="color-palette flex gap-2 flex-wrap mb-2">
                   {COLORS.map(c => (
-                    <div key={c} className={`w-8 h-8 rounded-full border-2 border-black cursor-pointer shadow-brutal-sm ${color === c ? 'ring-2 ring-primary ring-offset-2' : ''}`}
+                    <div key={c} className={`w-8 h-8 rounded-full border border-slate-200 cursor-pointer shadow-sm-sm ${color === c ? 'ring-2 ring-primary ring-offset-2' : ''}`}
                       data-color={c} style={{ backgroundColor: c }} onClick={() => setColor(c)} />
                   ))}
                 </div>
@@ -529,7 +529,7 @@ export function TShirtDesigner() {
                 <div className="section-title">Size</div>
                 <div className="size-chips flex gap-2 flex-wrap">
                   {SIZES.map(s => (
-                    <button key={s} className={`border-2 border-black rounded-lg px-3 py-1 font-bold ${size === s ? 'bg-primary text-white shadow-brutal-sm' : 'bg-white hover:bg-surface'}`} onClick={() => setSize(s)}>{s}</button>
+                    <button key={s} className={`border border-slate-200 rounded-lg px-3 py-1 font-bold ${size === s ? 'bg-primary text-white shadow-sm-sm' : 'bg-white hover:bg-surface'}`} onClick={() => setSize(s)}>{s}</button>
                   ))}
                 </div>
               </div>
@@ -559,10 +559,10 @@ export function TShirtDesigner() {
               <div className="mb-4">
                 <div className="section-title">Shapes</div>
                 <div className="shapes-grid grid grid-cols-4 gap-2">
-                  <button className="border-2 border-black rounded-lg bg-white p-2 hover:bg-surface shadow-brutal-sm" onClick={() => addShape('rect')} title="Rectangle">■</button>
-                  <button className="border-2 border-black rounded-lg bg-white p-2 hover:bg-surface shadow-brutal-sm" onClick={() => addShape('circle')} title="Circle">●</button>
-                  <button className="border-2 border-black rounded-lg bg-white p-2 hover:bg-surface shadow-brutal-sm" onClick={() => addShape('triangle')} title="Triangle">▲</button>
-                  <button className="border-2 border-black rounded-lg bg-white p-2 hover:bg-surface shadow-brutal-sm" onClick={() => addShape('star')} title="Star">★</button>
+                  <button className="border border-slate-200 rounded-lg bg-white p-2 hover:bg-surface shadow-sm-sm" onClick={() => addShape('rect')} title="Rectangle">■</button>
+                  <button className="border border-slate-200 rounded-lg bg-white p-2 hover:bg-surface shadow-sm-sm" onClick={() => addShape('circle')} title="Circle">●</button>
+                  <button className="border border-slate-200 rounded-lg bg-white p-2 hover:bg-surface shadow-sm-sm" onClick={() => addShape('triangle')} title="Triangle">▲</button>
+                  <button className="border border-slate-200 rounded-lg bg-white p-2 hover:bg-surface shadow-sm-sm" onClick={() => addShape('star')} title="Star">★</button>
                 </div>
               </div>
               <div className="mb-4">
@@ -584,7 +584,7 @@ export function TShirtDesigner() {
         </div>
 
         <div className="canvas-area flex-1 flex items-center justify-center bg-surface-container relative">
-          <div className="mockup-container w-[460px] h-[560px] bg-white border-4 border-black rounded-2xl relative shadow-brutal overflow-hidden">
+          <div className="mockup-container w-[460px] h-[560px] bg-white border border-slate-200 rounded-2xl relative shadow-sm overflow-hidden">
             {tintedSrc ? (
               <img src={tintedSrc} alt="Product" className="mockup-img absolute inset-0 w-full h-full object-contain pointer-events-none mix-blend-multiply opacity-95 z-10" />
             ) : !mockupSrc ? (
@@ -598,12 +598,12 @@ export function TShirtDesigner() {
               <canvas ref={canvasEl} />
             </div>
 
-            <div className="color-badge absolute bottom-4 left-4 bg-white border-2 border-black rounded-full px-3 py-1 font-bold text-sm flex items-center gap-2 z-30 shadow-brutal-sm">
+            <div className="color-badge absolute bottom-4 left-4 bg-white border border-slate-200 rounded-full px-3 py-1 font-bold text-sm flex items-center gap-2 z-30 shadow-sm-sm">
               <span className="w-3 h-3 rounded-full border border-black" style={{ backgroundColor: color }} />
               {color}
             </div>
           </div>
-          <div className="zoom-indicator absolute bottom-4 right-4 bg-white border-2 border-black font-bold px-3 py-1 rounded-full shadow-brutal-sm">{zoom}%</div>
+          <div className="zoom-indicator absolute bottom-4 right-4 bg-white border border-slate-200 font-bold px-3 py-1 rounded-full shadow-sm-sm">{zoom}%</div>
         </div>
 
         <div className="right-panel w-64 bg-white border-l-2 border-black flex flex-col">
@@ -614,7 +614,7 @@ export function TShirtDesigner() {
             ) : (
               <div className="layers-list flex flex-col gap-2">
                 {layers.map(l => (
-                  <div key={l.id} className={`layer-item p-2 border-2 border-black rounded-lg flex items-center gap-2 cursor-pointer ${selId === l.id ? 'bg-surface-low' : 'bg-white'}`} onClick={() => selectLayer(l.id)}>
+                  <div key={l.id} className={`layer-item p-2 border border-slate-200 rounded-lg flex items-center gap-2 cursor-pointer ${selId === l.id ? 'bg-surface-low' : 'bg-white'}`} onClick={() => selectLayer(l.id)}>
                     <div className="layer-icon w-6 h-6 flex items-center justify-center bg-surface border border-black rounded">{layerIcon(l.type)}</div>
                     <div className="layer-info flex-1 overflow-hidden text-sm whitespace-nowrap text-ellipsis">
                       <div className="font-bold">{l.name}</div>
@@ -641,17 +641,17 @@ export default function DesignerPage() {
   };
 
   return (
-    <div className="designer-page-wrapper mt-4 mb-10 max-w-[1400px] mx-auto px-4 lg:px-8 h-[calc(100vh-100px)] flex flex-col border-4 border-black rounded-3xl overflow-hidden shadow-brutal-lg">
+    <div className="designer-page-wrapper mt-4 mb-10 max-w-[1400px] mx-auto px-4 lg:px-8 h-[calc(100vh-100px)] flex flex-col border border-slate-200 rounded-3xl overflow-hidden shadow-sm-lg">
       <div className="bg-surface-low border-b-4 border-black p-4 flex gap-4 items-center">
          <div className="font-black text-xl mr-4 uppercase tracking-wider">Designer Studio</div>
          <button 
-            className={`font-label uppercase font-bold text-sm px-4 py-2 rounded-full border-2 border-black transition-all ${appMode === 'tshirt' ? 'bg-primary text-black shadow-brutal-sm translate-y-[-2px]' : 'bg-white hover:bg-surface-container text-on-surface'}`}
+            className={`font-label uppercase font-bold text-sm px-4 py-2 rounded-full border border-slate-200 transition-all ${appMode === 'tshirt' ? 'bg-primary text-black shadow-sm-sm translate-y-[-2px]' : 'bg-white hover:bg-surface-container text-on-surface'}`}
             onClick={() => handleModeChange('tshirt')}
          >
             T-Shirt Designer
          </button>
          <button 
-            className={`font-label uppercase font-bold text-sm px-4 py-2 rounded-full border-2 border-black transition-all ${appMode === 'fabric' ? 'bg-primary text-black shadow-brutal-sm translate-y-[-2px]' : 'bg-white hover:bg-surface-container text-on-surface'}`}
+            className={`font-label uppercase font-bold text-sm px-4 py-2 rounded-full border border-slate-200 transition-all ${appMode === 'fabric' ? 'bg-primary text-black shadow-sm-sm translate-y-[-2px]' : 'bg-white hover:bg-surface-container text-on-surface'}`}
             onClick={() => handleModeChange('fabric')}
          >
             Fabric Catalog

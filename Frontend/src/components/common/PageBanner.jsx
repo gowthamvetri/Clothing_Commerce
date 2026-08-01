@@ -9,7 +9,7 @@ export default function PageBanner({
   actionButton
 }) {
   return (
-    <div className={`relative w-full ${backgroundColor} border-2 border-black rounded-[24px] overflow-hidden mb-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-transform hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]`}>
+    <div className={`relative w-full ${backgroundColor} border border-slate-200 rounded-[24px] overflow-hidden mb-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-transform hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]`}>
       <div className="flex flex-col md:flex-row items-center p-6 md:p-8 gap-6 min-h-[160px]">
         
         {/* Illustration on the left */}
@@ -19,7 +19,7 @@ export default function PageBanner({
             <img 
               src={illustration} 
               alt={`${title} illustration`} 
-              className="relative w-32 h-32 md:w-40 md:h-40 object-contain rounded-[20px] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-white"
+              className="relative w-32 h-32 md:w-40 md:h-40 object-contain rounded-[20px] border border-slate-200 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-white"
             />
           </div>
         )}

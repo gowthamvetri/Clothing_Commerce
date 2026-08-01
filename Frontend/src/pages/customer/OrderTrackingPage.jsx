@@ -97,7 +97,7 @@ const OrderTrackingPage = () => {
                 
                 return (
                   <div key={step} className="flex sm:flex-col items-center gap-4 sm:gap-2">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center border-4 border-2 border-black shrink-0
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center border-4 border border-slate-200 shrink-0
                       ${isCompleted ? 'bg-primary-500 text-on-surface' : 'bg-surface-container text-gray-500'}
                       ${isCurrent ? 'ring-4 ring-primary-500/20' : ''}
                     `}>
@@ -171,7 +171,7 @@ const OrderTrackingPage = () => {
                 <span>Shipping</span>
                 <span>₹{(order.shippingFee || 0).toFixed(2)}</span>
               </div>
-              <div className="pt-3 border-t border-2 border-black flex justify-between text-on-surface font-bold text-lg">
+              <div className="pt-3 border-t border-slate-200 flex justify-between text-on-surface font-bold text-lg">
                 <span>Total</span>
                 <span className="text-primary-400">₹{(order.totalAmount || 0).toFixed(2)}</span>
               </div>

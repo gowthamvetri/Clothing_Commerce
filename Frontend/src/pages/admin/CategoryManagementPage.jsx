@@ -94,14 +94,14 @@ const CategoryManagementPage = () => {
         </button>
       </div>
 
-      <div className="glass-card border border-2 border-black rounded-xl overflow-hidden p-6">
+      <div className="glass-card border border-slate-200 rounded-xl overflow-hidden p-6">
         {loading ? (
           <div className="flex justify-center p-8"><LoadingSpinner /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="admin-table w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-2 border-black text-on-surface-variant">
+                <tr className="border-b border-slate-200 text-on-surface-variant">
                   <th className="py-3 px-4 font-medium">Image</th>
                   <th className="py-3 px-4 font-medium">Name</th>
                   <th className="py-3 px-4 font-medium">Slug</th>
@@ -116,7 +116,7 @@ const CategoryManagementPage = () => {
                   <tr><td colSpan="7" className="py-8 text-center text-on-surface-variant">No categories found.</td></tr>
                 ) : (
                   categories.map(category => (
-                    <tr key={category._id} className="border-b border-2 border-black hover:bg-white/50">
+                    <tr key={category._id} className="border-b border-slate-200 hover:bg-white/50">
                       <td className="py-3 px-4">
                         <img 
                           src={category.image ? (category.image.startsWith('http') ? category.image : `http://localhost:3001${category.image}`) : 'https://picsum.photos/200'} 
@@ -152,8 +152,8 @@ const CategoryManagementPage = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-surface border border-2 border-black rounded-xl w-full max-w-lg my-8 relative">
-            <div className="flex justify-between items-center p-6 border-b border-2 border-black">
+          <div className="bg-surface border border-slate-200 rounded-xl w-full max-w-lg my-8 relative">
+            <div className="flex justify-between items-center p-6 border-b border-slate-200">
               <h2 className="text-xl font-bold">{editingCategory ? 'Edit Category' : 'Add Category'}</h2>
               <button onClick={() => setIsModalOpen(false)} className="text-on-surface-variant hover:text-on-surface"><HiXMark className="w-6 h-6" /></button>
             </div>
@@ -161,33 +161,33 @@ const CategoryManagementPage = () => {
             <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm text-on-surface-variant mb-1">Name *</label>
-                <input {...register('name', { required: true })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                <input {...register('name', { required: true })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
               </div>
               <div>
                 <label className="block text-sm text-on-surface-variant mb-1">Slug *</label>
-                <input {...register('slug', { required: true })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                <input {...register('slug', { required: true })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
               </div>
               <div>
                 <label className="block text-sm text-on-surface-variant mb-1">Description</label>
-                <textarea {...register('description')} rows={3} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                <textarea {...register('description')} rows={3} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
               </div>
               <div>
                 <label className="block text-sm text-on-surface-variant mb-1">Image URL</label>
-                <input {...register('image')} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                <input {...register('image')} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Sort Order</label>
-                  <input type="number" {...register('sortOrder')} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input type="number" {...register('sortOrder')} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div className="flex items-center pt-6">
-                  <input type="checkbox" id="isActive" {...register('isActive')} className="w-4 h-4 text-primary-600 rounded border-2 border-black bg-background focus:ring-primary-500 focus:ring-offset-dark-900" />
+                  <input type="checkbox" id="isActive" {...register('isActive')} className="w-4 h-4 text-primary-600 rounded border border-slate-200 bg-background focus:ring-primary-500 focus:ring-offset-dark-900" />
                   <label htmlFor="isActive" className="ml-2 text-sm text-on-surface-variant">Active Category</label>
                 </div>
               </div>
               
-              <div className="flex justify-end space-x-3 pt-4 border-t border-2 border-black mt-6">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 rounded-lg border border-2 border-black hover:bg-white">Cancel</button>
+              <div className="flex justify-end space-x-3 pt-4 border-t border-slate-200 mt-6">
+                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-white">Cancel</button>
                 <button type="submit" className="px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-500 text-on-surface font-medium">
                   {editingCategory ? 'Update Category' : 'Create Category'}
                 </button>

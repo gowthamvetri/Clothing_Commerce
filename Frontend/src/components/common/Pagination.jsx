@@ -33,7 +33,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
           onClick={() => onPageChange(page)}
           className={`w-10 h-10 rounded-lg text-sm font-medium transition-all ${
             currentPage === page
-              ? 'bg-primary-600 text-on-surface shadow-brutal'
+              ? 'bg-primary-600 text-on-surface shadow-sm'
               : 'text-on-surface-variant hover:bg-surface-container/50 hover:text-on-surface'
           }`}
         >

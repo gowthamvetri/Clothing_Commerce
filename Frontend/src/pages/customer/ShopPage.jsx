@@ -182,7 +182,7 @@ const ShopPage = () => {
         <div className="flex flex-col md:flex-row gap-8">
           {/* Desktop Sidebar */}
           <aside className="hidden md:block w-72 flex-shrink-0">
-            <div className="sticky top-24 bg-white p-6 rounded-[24px] border-4 border-black shadow-brutal-lg">
+            <div className="sticky top-24 bg-white p-6 rounded-[24px] border border-slate-200 shadow-sm-lg">
               <FilterSidebar />
             </div>
           </aside>
@@ -203,7 +203,7 @@ const ShopPage = () => {
                   animate={{ x: 0 }}
                   exit={{ x: '-100%' }}
                   transition={{ type: 'tween', duration: 0.3 }}
-                  className="fixed inset-y-0 left-0 w-4/5 max-w-sm bg-white border-r border-2 border-black z-50 p-6 overflow-y-auto shadow-2xl"
+                  className="fixed inset-y-0 left-0 w-4/5 max-w-sm bg-white border-r border-slate-200 z-50 p-6 overflow-y-auto shadow-2xl"
                 >
                   <div className="flex justify-between items-center mb-8">
                     <h2 className="text-xl font-bold">Filters</h2>
@@ -220,7 +220,7 @@ const ShopPage = () => {
           {/* Main Content */}
           <main className="flex-grow">
             {/* Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white p-4 rounded-2xl border-4 border-black shadow-brutal-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm-sm">
               <button 
                 onClick={() => setIsFilterOpen(true)}
                 className="md:hidden flex items-center gap-2 btn-secondary px-4 py-2"
@@ -239,7 +239,7 @@ const ShopPage = () => {
                     id="sort"
                     value={currentSort}
                     onChange={(e) => handleFilterChange('sort', e.target.value)}
-                    className="bg-white border border-2 border-black rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary-500"
+                    className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary-500"
                   >
                     <option value="-createdAt">Newest</option>
                     <option value="price">Price: Low to High</option>
@@ -248,7 +248,7 @@ const ShopPage = () => {
                   </select>
                 </div>
 
-                <div className="hidden sm:flex items-center gap-1 bg-white rounded-lg p-1 border border-2 border-black">
+                <div className="hidden sm:flex items-center gap-1 bg-white rounded-lg p-1 border border-slate-200">
                   <button
                     onClick={() => setViewMode('grid')}
                     className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-surface-container text-primary-400' : 'text-gray-500 hover:text-on-surface'}`}

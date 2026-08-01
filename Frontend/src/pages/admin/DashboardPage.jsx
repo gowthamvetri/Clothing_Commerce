@@ -21,7 +21,7 @@ const StatCard = ({ title, value, icon: Icon, colorClass, delay }) => (
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay }}
-    className="glass-card p-6 rounded-xl border border-2 border-black flex items-center space-x-4"
+    className="glass-card p-6 rounded-xl border border-slate-200 flex items-center space-x-4"
   >
     <div className={`p-4 rounded-lg ${colorClass} bg-opacity-10`}>
       <Icon className={`w-8 h-8 ${colorClass.replace('bg-', 'text-')}`} />
@@ -98,7 +98,7 @@ const DashboardPage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="glass-card border border-2 border-black p-6 rounded-xl lg:col-span-2">
+        <div className="glass-card border border-slate-200 p-6 rounded-xl lg:col-span-2">
           <h2 className="text-lg font-semibold text-on-surface mb-4">Revenue Overview</h2>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
@@ -122,7 +122,7 @@ const DashboardPage = () => {
           </div>
         </div>
 
-        <div className="glass-card border border-2 border-black p-6 rounded-xl">
+        <div className="glass-card border border-slate-200 p-6 rounded-xl">
           <h2 className="text-lg font-semibold text-on-surface mb-4">Orders by Status</h2>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
@@ -160,11 +160,11 @@ const DashboardPage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="glass-card border border-2 border-black p-6 rounded-xl lg:col-span-2 overflow-x-auto">
+        <div className="glass-card border border-slate-200 p-6 rounded-xl lg:col-span-2 overflow-x-auto">
           <h2 className="text-lg font-semibold text-on-surface mb-4">Recent Orders</h2>
           <table className="admin-table w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-2 border-black text-on-surface-variant text-sm">
+              <tr className="border-b border-slate-200 text-on-surface-variant text-sm">
                 <th className="pb-3 px-4 font-medium">Order ID</th>
                 <th className="pb-3 px-4 font-medium">Customer</th>
                 <th className="pb-3 px-4 font-medium">Amount</th>
@@ -173,7 +173,7 @@ const DashboardPage = () => {
             </thead>
             <tbody>
               {(recentOrders || []).map(order => (
-                <tr key={order._id} className="border-b border-2 border-black hover:bg-white/50">
+                <tr key={order._id} className="border-b border-slate-200 hover:bg-white/50">
                   <td className="py-3 px-4 text-sm text-primary-400">#{order._id.substring(0, 8)}</td>
                   <td className="py-3 px-4 text-sm text-on-surface">{order.user?.name || 'Unknown'}</td>
                   <td className="py-3 px-4 text-sm text-on-surface">₹{order.totalAmount}</td>
@@ -197,14 +197,14 @@ const DashboardPage = () => {
           </table>
         </div>
 
-        <div className="glass-card border border-2 border-black p-6 rounded-xl">
+        <div className="glass-card border border-slate-200 p-6 rounded-xl">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-on-surface">Low Stock Alerts</h2>
             <HiOutlineExclamationTriangle className="text-warning-500 w-5 h-5" />
           </div>
           <div className="space-y-4">
             {(lowStockAlerts || []).map(product => (
-              <div key={product._id} className="flex justify-between items-center p-3 bg-surface rounded-lg border border-2 border-black">
+              <div key={product._id} className="flex justify-between items-center p-3 bg-surface rounded-lg border border-slate-200">
                 <div className="flex items-center space-x-3">
                   <img 
                     src={product.images?.[0] ? (product.images[0].startsWith('http') ? product.images[0] : `http://localhost:3001${product.images[0]}`) : 'https://picsum.photos/200'} 

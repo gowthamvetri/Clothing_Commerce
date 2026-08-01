@@ -107,7 +107,7 @@ const NotificationsPage = () => {
                     !notification.isRead ? 'border-l-4 border-l-primary-500 bg-white/50' : 'opacity-70'
                   }`}
                 >
-                  <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 border border-2 border-black">
+                  <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 border border-slate-200">
                     {getIcon(notification.type)}
                   </div>
                   

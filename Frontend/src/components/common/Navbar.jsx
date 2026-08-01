@@ -42,7 +42,7 @@ export default function Navbar() {
   const cartCount = getItemCount();
 
   return (
-    <nav className="sticky top-0 z-40 bg-white border-b-4 border-black shadow-brutal-sm">
+    <nav className="sticky top-0 z-40 bg-white border-b-4 border-black shadow-sm-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -72,18 +72,18 @@ export default function Navbar() {
                 placeholder="Search..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-black rounded-xl text-sm font-bold text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:shadow-[4px_4px_0px_0px_rgba(46,204,113,1)] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:shadow-[4px_4px_0px_0px_rgba(46,204,113,1)] transition-all"
               />
             </div>
           </form>
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            <Link to="/wishlist" className="relative p-2.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-brutal-sm text-on-surface transition-all">
+            <Link to="/wishlist" className="relative p-2.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-sm-sm text-on-surface transition-all">
               <HiOutlineHeart className="w-6 h-6" />
             </Link>
 
-            <Link to="/cart" className="relative p-2.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-brutal-sm text-on-surface transition-all">
+            <Link to="/cart" className="relative p-2.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-sm-sm text-on-surface transition-all">
               <HiOutlineShoppingBag className="w-6 h-6" />
               {cartCount > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 bg-primary-500 text-on-surface text-[10px] font-bold rounded-full flex items-center justify-center min-w-[18px] h-[18px]">
@@ -93,7 +93,7 @@ export default function Navbar() {
             </Link>
 
             {isAuthenticated && (
-              <Link to="/notifications" className="relative p-2.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-brutal-sm text-on-surface transition-all">
+              <Link to="/notifications" className="relative p-2.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-sm-sm text-on-surface transition-all">
                 <HiOutlineBell className="w-6 h-6" />
               </Link>
             )}
@@ -103,16 +103,16 @@ export default function Navbar() {
               <div className="relative" ref={profileRef}>
                 <button
                   onClick={() => setProfileOpen(!profileOpen)}
-                  className="flex items-center gap-2 p-1.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-brutal-sm transition-all"
+                  className="flex items-center gap-2 p-1.5 rounded-xl border-2 border-transparent hover:border-black hover:bg-surface hover:shadow-sm-sm transition-all"
                 >
-                  <div className="w-9 h-9 bg-primary border-2 border-black rounded-full flex items-center justify-center shadow-brutal-sm">
+                  <div className="w-9 h-9 bg-primary border border-slate-200 rounded-full flex items-center justify-center shadow-sm-sm">
                     <span className="text-black text-sm font-black">{user?.name?.[0]?.toUpperCase() || 'U'}</span>
                   </div>
                 </button>
 
                 {profileOpen && (
                   <div className="absolute right-0 mt-2 w-56 glass-card py-2 animate-slide-down">
-                    <div className="px-4 py-2 border-b border-2 border-black">
+                    <div className="px-4 py-2 border-b border-slate-200">
                       <p className="text-sm font-medium text-on-surface">{user?.name}</p>
                       <p className="text-xs text-on-surface-variant">{user?.email}</p>
                     </div>
@@ -130,7 +130,7 @@ export default function Navbar() {
                         <HiOutlineCog6Tooth className="w-4 h-4" /> Admin Panel
                       </Link>
                     )}
-                    <div className="border-t border-2 border-black mt-1 pt-1">
+                    <div className="border-t border-slate-200 mt-1 pt-1">
                       <button onClick={handleLogout} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-400 hover:bg-surface-container/50 transition-colors">
                         <HiOutlineArrowRightOnRectangle className="w-4 h-4" /> Logout
                       </button>
@@ -157,7 +157,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-2 border-black bg-white/95 backdrop-blur-xl animate-slide-down">
+        <div className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl animate-slide-down">
           <form onSubmit={handleSearch} className="p-4">
             <div className="relative">
               <HiOutlineMagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
@@ -166,7 +166,7 @@ export default function Navbar() {
                 placeholder="Search products..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-white/50 border border-2 border-black rounded-xl text-sm text-on-surface-variant placeholder-on-surface-variant focus:outline-none focus:border-primary-500/50"
+                className="w-full pl-10 pr-4 py-2.5 bg-white/50 border border-slate-200 rounded-xl text-sm text-on-surface-variant placeholder-on-surface-variant focus:outline-none focus:border-primary-500/50"
               />
             </div>
           </form>

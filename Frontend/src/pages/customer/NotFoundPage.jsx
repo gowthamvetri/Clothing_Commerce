@@ -59,7 +59,7 @@ const NotFoundPage = () => {
               type="text"
               name="search"
               placeholder="Search for products..."
-              className="w-full bg-white border border-2 border-black rounded-full py-4 pl-6 pr-14 text-on-surface focus:outline-none focus:border-primary-500 transition-colors"
+              className="w-full bg-white border border-slate-200 rounded-full py-4 pl-6 pr-14 text-on-surface focus:outline-none focus:border-primary-500 transition-colors"
             />
             <button 
               type="submit"

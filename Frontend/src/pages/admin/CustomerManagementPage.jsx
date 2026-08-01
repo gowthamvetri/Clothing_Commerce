@@ -58,7 +58,7 @@ const CustomerManagementPage = () => {
     <div className="page-container p-6 bg-background min-h-screen text-on-surface">
       <h1 className="text-2xl font-bold mb-6">Customer Management</h1>
 
-      <div className="glass-card border border-2 border-black rounded-xl overflow-hidden p-6">
+      <div className="glass-card border border-slate-200 rounded-xl overflow-hidden p-6">
         <div className="relative mb-6 w-full max-w-md">
           <HiOutlineMagnifyingGlass className="absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant w-5 h-5" />
           <input 
@@ -66,7 +66,7 @@ const CustomerManagementPage = () => {
             placeholder="Search by name or email..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-surface border border-2 border-black rounded-lg pl-10 pr-4 py-2 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
+            className="w-full bg-surface border border-slate-200 rounded-lg pl-10 pr-4 py-2 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
           />
         </div>
 
@@ -76,7 +76,7 @@ const CustomerManagementPage = () => {
           <div className="overflow-x-auto">
             <table className="admin-table w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-2 border-black text-on-surface-variant">
+                <tr className="border-b border-slate-200 text-on-surface-variant">
                   <th className="py-3 px-4 font-medium">Avatar</th>
                   <th className="py-3 px-4 font-medium">Name</th>
                   <th className="py-3 px-4 font-medium">Email</th>
@@ -92,7 +92,7 @@ const CustomerManagementPage = () => {
                   <tr><td colSpan="8" className="py-8 text-center text-on-surface-variant">No customers found.</td></tr>
                 ) : (
                   customers.map(customer => (
-                    <tr key={customer._id} className="border-b border-2 border-black hover:bg-white/50">
+                    <tr key={customer._id} className="border-b border-slate-200 hover:bg-white/50">
                       <td className="py-3 px-4">
                         <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary-400 font-bold uppercase overflow-hidden">
                           {customer.avatar ? (
@@ -109,7 +109,7 @@ const CustomerManagementPage = () => {
                         <select 
                           value={customer.role}
                           onChange={(e) => handleRoleChange(customer._id, e.target.value)}
-                          className={`bg-surface border border-2 border-black rounded px-2 py-1 text-xs outline-none font-medium ${
+                          className={`bg-surface border border-slate-200 rounded px-2 py-1 text-xs outline-none font-medium ${
                             customer.role === 'admin' ? 'text-purple-400 bg-purple-500/10' : 'text-blue-400 bg-blue-500/10'
                           }`}
                         >
@@ -148,15 +148,15 @@ const CustomerManagementPage = () => {
 
       {isModalOpen && selectedCustomer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-surface border border-2 border-black rounded-xl w-full max-w-lg my-8 relative">
-            <div className="flex justify-between items-center p-6 border-b border-2 border-black">
+          <div className="bg-surface border border-slate-200 rounded-xl w-full max-w-lg my-8 relative">
+            <div className="flex justify-between items-center p-6 border-b border-slate-200">
               <h2 className="text-xl font-bold">Customer Details</h2>
               <button onClick={() => setIsModalOpen(false)} className="text-on-surface-variant hover:text-on-surface"><HiXMark className="w-6 h-6" /></button>
             </div>
             
             <div className="p-6 space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center text-primary-400 text-2xl font-bold uppercase overflow-hidden border-2 border-2 border-black">
+                <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center text-primary-400 text-2xl font-bold uppercase overflow-hidden border-2 border border-slate-200">
                   {selectedCustomer.avatar ? (
                     <img src={selectedCustomer.avatar.startsWith('http') ? selectedCustomer.avatar : `http://localhost:3001${selectedCustomer.avatar}`} alt={selectedCustomer.name} className="w-full h-full object-cover" />
                   ) : (
@@ -175,17 +175,17 @@ const CustomerManagementPage = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-background p-4 rounded-lg border border-dark-800">
+                <div className="bg-background p-4 rounded-lg border border-slate-200">
                   <span className="block text-xs text-on-surface-variant uppercase font-bold mb-1">Phone Number</span>
                   <span className="text-on-surface">{selectedCustomer.phone || 'Not provided'}</span>
                 </div>
-                <div className="bg-background p-4 rounded-lg border border-dark-800">
+                <div className="bg-background p-4 rounded-lg border border-slate-200">
                   <span className="block text-xs text-on-surface-variant uppercase font-bold mb-1">Status</span>
                   <span className={selectedCustomer.isActive !== false ? 'text-success-500 font-medium' : 'text-danger-500 font-medium'}>
                     {selectedCustomer.isActive !== false ? 'Active Account' : 'Deactivated Account'}
                   </span>
                 </div>
-                <div className="bg-background p-4 rounded-lg border border-dark-800">
+                <div className="bg-background p-4 rounded-lg border border-slate-200">
                   <span className="block text-xs text-on-surface-variant uppercase font-bold mb-1">Member Since</span>
                   <span className="text-on-surface">
                     {(selectedCustomer.createdAt && !isNaN(new Date(selectedCustomer.createdAt).getTime())) ? format(new Date(selectedCustomer.createdAt), 'MMMM dd, yyyy') : 'Unknown'}

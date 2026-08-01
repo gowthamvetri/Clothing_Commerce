@@ -81,7 +81,7 @@ const AdminProfilePage = () => {
             <p className="text-on-surface-variant text-sm mb-4">{user?.email}</p>
             <div className="badge badge-primary px-3 py-1 text-xs uppercase tracking-wider">{user?.role || 'Admin'}</div>
             
-            <div className="w-full border-t border-2 border-black mt-6 pt-6 flex flex-col gap-2">
+            <div className="w-full border-t border-slate-200 mt-6 pt-6 flex flex-col gap-2">
               <button onClick={() => setActiveTab('profile')} className={`text-left px-4 py-2 rounded-lg transition-colors flex items-center gap-2 ${activeTab === 'profile' ? 'bg-white text-on-surface' : 'text-on-surface-variant hover:bg-white/50'}`}>
                 <HiUserCircle className="w-5 h-5" /> Edit Profile
               </button>
@@ -97,7 +97,7 @@ const AdminProfilePage = () => {
           <div className="glass-card p-6 md:p-8">
             {activeTab === 'profile' && (
               <motion.form initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleProfileSubmit(onProfileSubmit)}>
-                <h3 className="text-xl font-bold mb-6 pb-4 border-b border-2 border-black">Profile Information</h3>
+                <h3 className="text-xl font-bold mb-6 pb-4 border-b border-slate-200">Profile Information</h3>
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-on-surface-variant mb-1">Full Name</label>
@@ -123,7 +123,7 @@ const AdminProfilePage = () => {
 
             {activeTab === 'password' && (
               <motion.form initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handlePasswordSubmit(onPasswordSubmit)}>
-                <h3 className="text-xl font-bold mb-6 pb-4 border-b border-2 border-black">Change Password</h3>
+                <h3 className="text-xl font-bold mb-6 pb-4 border-b border-slate-200">Change Password</h3>
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-on-surface-variant mb-1">Current Password</label>
@@ -155,14 +155,14 @@ const AdminProfilePage = () => {
               <HiClock className="text-on-surface-variant" /> Recent Activity
             </h3>
             <div className="space-y-4">
-              <div className="flex justify-between items-center pb-3 border-b border-dark-800">
+              <div className="flex justify-between items-center pb-3 border-b border-slate-200">
                 <div>
                   <p className="text-sm font-medium text-on-surface">Logged in from new device</p>
                   <p className="text-xs text-on-surface-variant">Chrome on Mac OS, IP: 192.168.1.1</p>
                 </div>
                 <span className="text-xs text-on-surface-variant">Today, 10:42 AM</span>
               </div>
-              <div className="flex justify-between items-center pb-3 border-b border-dark-800">
+              <div className="flex justify-between items-center pb-3 border-b border-slate-200">
                 <div>
                   <p className="text-sm font-medium text-on-surface">Updated store settings</p>
                   <p className="text-xs text-on-surface-variant">Changed free shipping threshold</p>

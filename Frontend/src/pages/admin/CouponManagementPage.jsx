@@ -120,7 +120,7 @@ const CouponManagementPage = () => {
           <div className="overflow-x-auto">
             <table className="admin-table w-full text-left border-collapse">
               <thead>
-                <tr className="bg-white/50 border-b border-2 border-black">
+                <tr className="bg-white/50 border-b border-slate-200">
                   <th className="p-4 font-semibold text-on-surface-variant">Code</th>
                   <th className="p-4 font-semibold text-on-surface-variant">Type & Value</th>
                   <th className="p-4 font-semibold text-on-surface-variant">Min Order</th>
@@ -132,7 +132,7 @@ const CouponManagementPage = () => {
               </thead>
               <tbody>
                 {coupons.map((coupon) => (
-                  <tr key={coupon._id} className="border-b border-2 border-black hover:bg-white/30 transition-colors">
+                  <tr key={coupon._id} className="border-b border-slate-200 hover:bg-white/30 transition-colors">
                     <td className="p-4 font-mono font-bold text-primary-400">{coupon.code}</td>
                     <td className="p-4">
                       {coupon.discountType === 'percentage' ? `${coupon.discountValue}%` : `₹${coupon.discountValue}`}

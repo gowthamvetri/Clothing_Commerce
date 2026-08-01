@@ -101,7 +101,7 @@ const OrderHistoryPage = () => {
                   </p>
                 </div>
                 
-                <div className="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto border-t border-2 border-black md:border-none pt-4 md:pt-0">
+                <div className="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto border-t border-slate-200 md:border-none pt-4 md:pt-0">
                   <div className="text-left md:text-right">
                     <p className="text-sm text-gray-400">{order.items?.length || 0} items</p>
                     <p className="font-bold text-on-surface text-lg">₹{(order.totalAmount || 0).toFixed(2)}</p>

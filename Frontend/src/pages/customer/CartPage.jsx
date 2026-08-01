@@ -112,7 +112,7 @@ const CartPage = () => {
                 <motion.div 
                   key={`${id}-${index}`}
                   layout
-                  className="glass-card rounded-2xl p-4 sm:p-6 border border-2 border-black flex flex-col sm:flex-row gap-6 items-center"
+                  className="glass-card rounded-2xl p-4 sm:p-6 border border-slate-200 flex flex-col sm:flex-row gap-6 items-center"
                 >
                   <div className="w-full sm:w-32 h-32 rounded-xl overflow-hidden bg-white shrink-0">
                     <img 
@@ -143,7 +143,7 @@ const CartPage = () => {
                     </div>
 
                     <div className="flex items-center gap-6">
-                      <div className="flex items-center bg-white rounded-xl border border-2 border-black">
+                      <div className="flex items-center bg-white rounded-xl border border-slate-200">
                         <button 
                           onClick={() => handleUpdateQty(id, qty - 1)}
                           className="p-2 text-on-surface-variant hover:text-on-surface transition-colors"
@@ -181,7 +181,7 @@ const CartPage = () => {
 
           {/* Order Summary */}
           <div className="lg:col-span-4">
-            <div className="glass-card rounded-2xl p-6 border border-2 border-black sticky top-24">
+            <div className="glass-card rounded-2xl p-6 border border-slate-200 sticky top-24">
               <h2 className="text-xl font-bold text-on-surface mb-6">Order Summary</h2>
 
               {/* Coupon Section */}
@@ -197,7 +197,7 @@ const CartPage = () => {
                         value={couponCode}
                         onChange={(e) => setCouponCode(e.target.value)}
                         placeholder="Coupon code"
-                        className="input-field w-full pl-10 bg-white/50 border-2 border-black focus:border-primary-500"
+                        className="input-field w-full pl-10 bg-white/50 border border-slate-200 focus:border-primary-500"
                       />
                     </div>
                     <button 
@@ -244,7 +244,7 @@ const CartPage = () => {
                     <span className="text-on-surface font-medium">₹{shipping.toLocaleString('en-IN')}</span>
                   )}
                 </div>
-                <div className="pt-4 border-t border-2 border-black flex justify-between items-center">
+                <div className="pt-4 border-t border-slate-200 flex justify-between items-center">
                   <span className="text-lg font-bold text-on-surface">Total</span>
                   <span className="text-2xl font-bold text-primary-400">₹{total.toLocaleString('en-IN')}</span>
                 </div>

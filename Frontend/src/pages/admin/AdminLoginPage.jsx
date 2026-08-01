@@ -47,7 +47,7 @@ const AdminLoginPage = () => {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md"
       >
-        <div className="glass-card p-8 rounded-2xl border border-2 border-black shadow-2xl relative overflow-hidden">
+        <div className="glass-card p-8 rounded-2xl border border-slate-200 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-600 to-primary-400" />
           
           <div className="flex flex-col items-center mb-8">
@@ -74,7 +74,7 @@ const AdminLoginPage = () => {
                       message: "Invalid email address"
                     }
                   })}
-                  className="input-field w-full pl-10 bg-surface border-2 border-black text-on-surface focus:border-primary-500 focus:ring-1 focus:ring-primary-500 rounded-lg py-2.5"
+                  className="input-field w-full pl-10 bg-surface border border-slate-200 text-on-surface focus:border-primary-500 focus:ring-1 focus:ring-primary-500 rounded-lg py-2.5"
                   placeholder="admin@example.com"
                 />
               </div>
@@ -90,7 +90,7 @@ const AdminLoginPage = () => {
                 <input
                   type="password"
                   {...register('password', { required: 'Password is required' })}
-                  className="input-field w-full pl-10 bg-surface border-2 border-black text-on-surface focus:border-primary-500 focus:ring-1 focus:ring-primary-500 rounded-lg py-2.5"
+                  className="input-field w-full pl-10 bg-surface border border-slate-200 text-on-surface focus:border-primary-500 focus:ring-1 focus:ring-primary-500 rounded-lg py-2.5"
                   placeholder="••••••••"
                 />
               </div>

@@ -100,7 +100,7 @@ const ReviewManagementPage = () => {
           <div className="overflow-x-auto">
             <table className="admin-table w-full text-left border-collapse">
               <thead>
-                <tr className="bg-white/50 border-b border-2 border-black">
+                <tr className="bg-white/50 border-b border-slate-200">
                   <th className="p-4 font-semibold text-on-surface-variant">Product & User</th>
                   <th className="p-4 font-semibold text-on-surface-variant">Rating</th>
                   <th className="p-4 font-semibold text-on-surface-variant">Review</th>
@@ -113,7 +113,7 @@ const ReviewManagementPage = () => {
                 {filteredReviews.length === 0 ? (
                   <tr><td colSpan="6" className="p-8 text-center text-on-surface-variant">No reviews found for this filter.</td></tr>
                 ) : filteredReviews.map((review) => (
-                  <tr key={review._id} className="border-b border-2 border-black hover:bg-white/30 transition-colors">
+                  <tr key={review._id} className="border-b border-slate-200 hover:bg-white/30 transition-colors">
                     <td className="p-4">
                       <div className="text-sm font-medium text-on-surface">{review.product?.name || 'Unknown Product'}</div>
                       <div className="text-xs text-on-surface-variant">{review.user?.name || 'Anonymous User'}</div>
@@ -174,7 +174,7 @@ const ReviewManagementPage = () => {
                     <p className="font-medium">{selectedReview.user?.name}</p>
                   </div>
                 </div>
-                <div className="border-t border-2 border-black pt-4">
+                <div className="border-t border-slate-200 pt-4">
                   <div className="flex items-center gap-3 mb-2">
                     <StarRating rating={selectedReview.rating} />
                     <span className="text-sm text-on-surface-variant">
@@ -184,7 +184,7 @@ const ReviewManagementPage = () => {
                   <h3 className="font-bold text-lg">{selectedReview.title}</h3>
                   <p className="text-on-surface-variant mt-2 whitespace-pre-wrap">{selectedReview.comment}</p>
                 </div>
-                <div className="border-t border-2 border-black pt-4 flex gap-3">
+                <div className="border-t border-slate-200 pt-4 flex gap-3">
                   {selectedReview.status !== 'approved' && (
                     <button onClick={() => { updateStatus(selectedReview._id, 'approved'); setSelectedReview(null); }} className="flex-1 btn-primary bg-green-600 hover:bg-green-500 border-green-500 text-on-surface">Approve</button>
                   )}

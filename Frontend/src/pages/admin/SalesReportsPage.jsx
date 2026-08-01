@@ -85,7 +85,7 @@ const SalesReportsPage = () => {
           <p className="text-on-surface-variant mt-2">Analyze your store's performance</p>
         </div>
         
-        <div className="flex flex-wrap items-center gap-4 bg-white p-2 rounded-lg border border-2 border-black">
+        <div className="flex flex-wrap items-center gap-4 bg-white p-2 rounded-lg border border-slate-200">
           <div className="flex items-center gap-2 px-2">
             <HiCalendarDays className="w-5 h-5 text-on-surface-variant" />
             <input 
@@ -170,7 +170,7 @@ const SalesReportsPage = () => {
               <h3 className="text-lg font-bold mb-4">Top Selling Products</h3>
               <div className="space-y-4">
                 {reports.topProducts.map((product, index) => (
-                  <div key={product._id} className="flex items-center gap-4 pb-4 border-b border-2 border-black last:border-0 last:pb-0">
+                  <div key={product._id} className="flex items-center gap-4 pb-4 border-b border-slate-200 last:border-0 last:pb-0">
                     <div className="w-8 h-8 rounded bg-white flex items-center justify-center font-bold text-on-surface-variant">
                       {index + 1}
                     </div>
@@ -188,13 +188,13 @@ const SalesReportsPage = () => {
 
             {/* Data Table */}
             <div className="glass-card overflow-hidden lg:col-span-2 flex flex-col">
-              <div className="p-6 border-b border-2 border-black">
+              <div className="p-6 border-b border-slate-200">
                 <h3 className="text-lg font-bold">Daily Breakdown</h3>
               </div>
               <div className="overflow-auto flex-1 max-h-80">
                 <table className="admin-table w-full text-left border-collapse">
                   <thead className="sticky top-0 bg-surface z-10">
-                    <tr className="border-b border-2 border-black">
+                    <tr className="border-b border-slate-200">
                       <th className="p-4 font-semibold text-on-surface-variant">Date</th>
                       <th className="p-4 font-semibold text-on-surface-variant text-right">Orders</th>
                       <th className="p-4 font-semibold text-on-surface-variant text-right">Revenue</th>
@@ -202,7 +202,7 @@ const SalesReportsPage = () => {
                   </thead>
                   <tbody>
                     {reports.dailyRevenue.slice().reverse().map((day, i) => (
-                      <tr key={i} className="border-b border-2 border-black hover:bg-white/30">
+                      <tr key={i} className="border-b border-slate-200 hover:bg-white/30">
                         <td className="p-4 text-sm">{day.date}</td>
                         <td className="p-4 text-sm text-right">{day.orders}</td>
                         <td className="p-4 text-sm font-medium text-primary-400 text-right">₹{day.revenue.toLocaleString()}</td>

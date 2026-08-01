@@ -123,7 +123,7 @@ const ProductManagementPage = () => {
         </button>
       </div>
 
-      <div className="glass-card border border-2 border-black rounded-xl overflow-hidden p-6 mb-6">
+      <div className="glass-card border border-slate-200 rounded-xl overflow-hidden p-6 mb-6">
         <div className="relative mb-6 w-full max-w-md">
           <HiOutlineMagnifyingGlass className="absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant w-5 h-5" />
           <input 
@@ -131,7 +131,7 @@ const ProductManagementPage = () => {
             placeholder="Search products by name..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-surface border border-2 border-black rounded-lg pl-10 pr-4 py-2 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
+            className="w-full bg-surface border border-slate-200 rounded-lg pl-10 pr-4 py-2 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
           />
         </div>
 
@@ -141,7 +141,7 @@ const ProductManagementPage = () => {
           <div className="overflow-x-auto">
             <table className="admin-table w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-2 border-black text-on-surface-variant">
+                <tr className="border-b border-slate-200 text-on-surface-variant">
                   <th className="py-3 px-4 font-medium">Image</th>
                   <th className="py-3 px-4 font-medium">Name</th>
                   <th className="py-3 px-4 font-medium">SKU</th>
@@ -157,7 +157,7 @@ const ProductManagementPage = () => {
                   <tr><td colSpan="8" className="py-8 text-center text-on-surface-variant">No products found.</td></tr>
                 ) : (
                   products.map(product => (
-                    <tr key={product._id} className="border-b border-2 border-black hover:bg-white/50">
+                    <tr key={product._id} className="border-b border-slate-200 hover:bg-white/50">
                       <td className="py-3 px-4">
                         <img 
                           src={product.images?.[0] ? (product.images[0].startsWith('http') ? product.images[0] : `http://localhost:3001${product.images[0]}`) : 'https://picsum.photos/200'} 
@@ -210,8 +210,8 @@ const ProductManagementPage = () => {
 
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-surface border border-2 border-black rounded-xl w-full max-w-2xl my-8 relative">
-            <div className="flex justify-between items-center p-6 border-b border-2 border-black">
+          <div className="bg-surface border border-slate-200 rounded-xl w-full max-w-2xl my-8 relative">
+            <div className="flex justify-between items-center p-6 border-b border-slate-200">
               <h2 className="text-xl font-bold">{editingProduct ? 'Edit Product' : 'Add Product'}</h2>
               <button onClick={() => setIsModalOpen(false)} className="text-on-surface-variant hover:text-on-surface"><HiXMark className="w-6 h-6" /></button>
             </div>
@@ -220,19 +220,19 @@ const ProductManagementPage = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Name *</label>
-                  <input {...register('name', { required: true })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input {...register('name', { required: true })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">SKU *</label>
-                  <input {...register('sku', { required: true })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input {...register('sku', { required: true })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-sm text-on-surface-variant mb-1">Description *</label>
-                  <textarea {...register('description', { required: true })} rows={3} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <textarea {...register('description', { required: true })} rows={3} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Category *</label>
-                  <select {...register('category', { required: true })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500 text-on-surface">
+                  <select {...register('category', { required: true })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500 text-on-surface">
                     <option value="">Select Category</option>
                     {categories.map(c => (
                       <option key={c._id} value={c._id}>{c.name}</option>
@@ -241,32 +241,32 @@ const ProductManagementPage = () => {
                 </div>
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Base Price (₹) *</label>
-                  <input type="number" {...register('basePrice', { required: true, min: 0 })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input type="number" {...register('basePrice', { required: true, min: 0 })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Sale Price (₹)</label>
-                  <input type="number" {...register('salePrice')} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input type="number" {...register('salePrice')} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Stock *</label>
-                  <input type="number" {...register('stock', { required: true, min: 0 })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input type="number" {...register('stock', { required: true, min: 0 })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-sm text-on-surface-variant mb-1">Images (comma separated URLs) *</label>
-                  <input {...register('images', { required: true })} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input {...register('images', { required: true })} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Colors (comma separated)</label>
-                  <input {...register('colors')} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input {...register('colors')} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
                 <div>
                   <label className="block text-sm text-on-surface-variant mb-1">Sizes (comma separated)</label>
-                  <input {...register('sizes')} className="w-full bg-background border border-2 border-black rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
+                  <input {...register('sizes')} className="w-full bg-background border border-slate-200 rounded-lg px-3 py-2 outline-none focus:border-primary-500" />
                 </div>
               </div>
               
-              <div className="flex justify-end space-x-3 pt-4 border-t border-2 border-black mt-6">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 rounded-lg border border-2 border-black hover:bg-white">Cancel</button>
+              <div className="flex justify-end space-x-3 pt-4 border-t border-slate-200 mt-6">
+                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-white">Cancel</button>
                 <button type="submit" className="px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-500 text-on-surface font-medium">
                   {editingProduct ? 'Update Product' : 'Create Product'}
                 </button>

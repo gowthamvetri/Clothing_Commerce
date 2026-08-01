@@ -71,7 +71,7 @@ const SettingsPage = () => {
         <div className="flex-1 glass-card p-6 md:p-8">
           {activeTab === 'store' && (
             <motion.form initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleStoreSubmit((d) => saveSettings('store', d))} className="space-y-6">
-              <h2 className="text-xl font-bold border-b border-2 border-black pb-4">Store Configuration</h2>
+              <h2 className="text-xl font-bold border-b border-slate-200 pb-4">Store Configuration</h2>
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-on-surface-variant mb-1">Store Name</label>
@@ -100,7 +100,7 @@ const SettingsPage = () => {
 
           {activeTab === 'email' && (
             <motion.form initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleEmailSubmit((d) => saveSettings('email', d))} className="space-y-6">
-              <h2 className="text-xl font-bold border-b border-2 border-black pb-4">Email Notifications</h2>
+              <h2 className="text-xl font-bold border-b border-slate-200 pb-4">Email Notifications</h2>
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
@@ -130,7 +130,7 @@ const SettingsPage = () => {
 
           {activeTab === 'shipping' && (
             <motion.form initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleShippingSubmit((d) => saveSettings('shipping', d))} className="space-y-6">
-              <h2 className="text-xl font-bold border-b border-2 border-black pb-4">Shipping Configuration</h2>
+              <h2 className="text-xl font-bold border-b border-slate-200 pb-4">Shipping Configuration</h2>
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-on-surface-variant mb-1">Free Shipping Threshold (₹)</label>
@@ -151,7 +151,7 @@ const SettingsPage = () => {
 
           {activeTab === 'tax' && (
             <motion.form initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleTaxSubmit((d) => saveSettings('tax', d))} className="space-y-6">
-              <h2 className="text-xl font-bold border-b border-2 border-black pb-4">Tax Rules</h2>
+              <h2 className="text-xl font-bold border-b border-slate-200 pb-4">Tax Rules</h2>
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-on-surface-variant mb-1">Tax Rate (%)</label>

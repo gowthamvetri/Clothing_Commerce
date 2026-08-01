@@ -143,7 +143,7 @@ const RegisterPage = () => {
                 id="terms"
                 type="checkbox"
                 {...register('terms', { required: 'You must accept the terms' })}
-                className="h-4 w-4 rounded border-2 border-black bg-white text-primary-500 focus:ring-primary-500 mt-0.5"
+                className="h-4 w-4 rounded border border-slate-200 bg-white text-primary-500 focus:ring-primary-500 mt-0.5"
               />
             </div>
             <label htmlFor="terms" className="ml-2 block text-sm text-gray-400">

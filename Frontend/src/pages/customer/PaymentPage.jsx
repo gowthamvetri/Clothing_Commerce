@@ -41,7 +41,7 @@ const PaymentPage = () => {
         animate={{ opacity: 1, scale: 1 }}
         className="max-w-md w-full mx-4"
       >
-        <div className="glass-card rounded-3xl p-8 border border-2 border-black shadow-2xl relative overflow-hidden">
+        <div className="glass-card rounded-3xl p-8 border border-slate-200 shadow-2xl relative overflow-hidden">
           
           {/* Decorative blur */}
           <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary-500/20 rounded-full blur-3xl" />
@@ -56,7 +56,7 @@ const PaymentPage = () => {
               <p className="text-on-surface-variant">Complete your purchase securely</p>
             </div>
 
-            <div className="bg-white/50 rounded-2xl p-4 border border-2 border-black mb-8 flex justify-between items-center">
+            <div className="bg-white/50 rounded-2xl p-4 border border-slate-200 mb-8 flex justify-between items-center">
               <span className="text-on-surface-variant font-medium">Amount to Pay</span>
               <span className="text-2xl font-bold text-primary-400">₹{amount.toLocaleString('en-IN')}</span>
             </div>
@@ -67,7 +67,7 @@ const PaymentPage = () => {
                 className={`flex-1 py-3 px-4 rounded-xl border text-sm font-medium transition-all flex items-center justify-center gap-2 ${
                   paymentMethod === 'Card' 
                     ? 'border-primary-500 bg-primary-500/10 text-primary-400' 
-                    : 'border-2 border-black bg-white/50 text-on-surface-variant hover:border-on-surface-variant'
+                    : 'border border-slate-200 bg-white/50 text-on-surface-variant hover:border-on-surface-variant'
                 }`}
               >
                 <HiOutlineCreditCard className="w-5 h-5" />
@@ -78,7 +78,7 @@ const PaymentPage = () => {
                 className={`flex-1 py-3 px-4 rounded-xl border text-sm font-medium transition-all flex items-center justify-center gap-2 ${
                   paymentMethod === 'UPI' 
                     ? 'border-primary-500 bg-primary-500/10 text-primary-400' 
-                    : 'border-2 border-black bg-white/50 text-on-surface-variant hover:border-on-surface-variant'
+                    : 'border border-slate-200 bg-white/50 text-on-surface-variant hover:border-on-surface-variant'
                 }`}
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
