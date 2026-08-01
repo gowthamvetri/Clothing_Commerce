@@ -2,9 +2,9 @@
   "name": "server",
   "version": "1.0.0",
   "scripts": {
-    "build": "rm -rf dist && tsc",
+    "build": "npx nest build",
     "start": "node dist/main.js",
-    "start:dev": "npx ts-node -r tsconfig-paths/register src/main.ts",
+    "start:dev": "nest start --watch",
     "seed": "npx ts-node src/seed.ts"
   },
   "dependencies": {
