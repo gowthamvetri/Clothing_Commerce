@@ -207,7 +207,7 @@ const DashboardPage = () => {
               <div key={product._id} className="flex justify-between items-center p-3 bg-surface rounded-lg border border-2 border-black">
                 <div className="flex items-center space-x-3">
                   <img 
-                    src={product.images?.[0] ? (product.images[0].startsWith('http') ? product.images[0] : `http://localhost:3001${product.images[0]}`) : 'https://via.placeholder.com/40x40?text=No+Image'} 
+                    src={product.images?.[0] ? (product.images[0].startsWith('http') ? product.images[0] : `http://localhost:3001${product.images[0]}`) : 'https://picsum.photos/200'} 
                     alt={product.name} 
                     className="w-10 h-10 rounded object-cover"
                   />

@@ -126,7 +126,7 @@ const OrderManagementPage = () => {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-on-surface-variant text-sm">
-                        {order.createdAt ? format(new Date(order.createdAt), 'MMM dd, yyyy') : '-'}
+                        {(order.createdAt && !isNaN(new Date(order.createdAt).getTime())) ? format(new Date(order.createdAt), 'MMM dd, yyyy') : '-'}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <button onClick={() => viewOrderDetails(order)} className="text-blue-400 hover:text-blue-300 p-2 flex items-center justify-end space-x-1 ml-auto">
@@ -183,7 +183,7 @@ const OrderManagementPage = () => {
                         <tr key={idx}>
                           <td className="py-3 px-4">
                             <div className="flex items-center space-x-3">
-                              <img src={item.product?.images?.[0] ? (item.product.images[0].startsWith('http') ? item.product.images[0] : `http://localhost:3001${item.product.images[0]}`) : 'https://via.placeholder.com/40x40?text=No+Image'} alt="" className="w-10 h-10 rounded object-cover" />
+                              <img src={item.product?.images?.[0] ? (item.product.images[0].startsWith('http') ? item.product.images[0] : `http://localhost:3001${item.product.images[0]}`) : 'https://picsum.photos/200'} alt="" className="w-10 h-10 rounded object-cover" />
                               <div>
                                 <p className="text-sm font-medium">{item.product?.name || 'Unknown Product'}</p>
                                 {item.variant && <p className="text-xs text-on-surface-variant">{item.variant.color} / {item.variant.size}</p>}

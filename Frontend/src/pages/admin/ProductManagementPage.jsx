@@ -160,7 +160,7 @@ const ProductManagementPage = () => {
                     <tr key={product._id} className="border-b border-2 border-black hover:bg-white/50">
                       <td className="py-3 px-4">
                         <img 
-                          src={product.images?.[0] ? (product.images[0].startsWith('http') ? product.images[0] : `http://localhost:3001${product.images[0]}`) : 'https://via.placeholder.com/40x40?text=No+Image'} 
+                          src={product.images?.[0] ? (product.images[0].startsWith('http') ? product.images[0] : `http://localhost:3001${product.images[0]}`) : 'https://picsum.photos/200'} 
                           alt={product.name} 
                           className="w-12 h-12 rounded object-cover"
                         />

@@ -111,7 +111,7 @@ const BannerManagementPage = () => {
                   src={banner.imageUrl.startsWith('http') ? banner.imageUrl : `http://localhost:3001${banner.imageUrl}`} 
                   alt={banner.title} 
                   className="w-full h-full object-cover"
-                  onError={(e) => { e.target.src = 'https://via.placeholder.com/400x200?text=Invalid+Image'; }}
+                  onError={(e) => { e.target.src = 'https://picsum.photos/400/200'; }}
                 />
                 {!banner.isActive && (
                   <div className="absolute top-2 right-2 badge badge-danger">Inactive</div>

@@ -130,7 +130,7 @@ const CustomerManagementPage = () => {
                         </button>
                       </td>
                       <td className="py-3 px-4 text-on-surface-variant text-sm">
-                        {customer.createdAt ? format(new Date(customer.createdAt), 'MMM dd, yyyy') : '-'}
+                        {(customer.createdAt && !isNaN(new Date(customer.createdAt).getTime())) ? format(new Date(customer.createdAt), 'MMM dd, yyyy') : '-'}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <button onClick={() => viewCustomerDetails(customer)} className="text-blue-400 hover:text-blue-300 p-2">
@@ -188,7 +188,7 @@ const CustomerManagementPage = () => {
                 <div className="bg-background p-4 rounded-lg border border-dark-800">
                   <span className="block text-xs text-on-surface-variant uppercase font-bold mb-1">Member Since</span>
                   <span className="text-on-surface">
-                    {selectedCustomer.createdAt ? format(new Date(selectedCustomer.createdAt), 'MMMM dd, yyyy') : 'Unknown'}
+                    {(selectedCustomer.createdAt && !isNaN(new Date(selectedCustomer.createdAt).getTime())) ? format(new Date(selectedCustomer.createdAt), 'MMMM dd, yyyy') : 'Unknown'}
                   </span>
                 </div>
               </div>

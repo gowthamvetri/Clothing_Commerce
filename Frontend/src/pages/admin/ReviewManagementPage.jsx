@@ -126,7 +126,9 @@ const ReviewManagementPage = () => {
                     <td className="p-4">
                       <span className={`badge ${getStatusBadgeClass(review.status)} capitalize`}>{review.status}</span>
                     </td>
-                    <td className="p-4 text-sm text-on-surface-variant">{format(new Date(review.createdAt), 'MMM dd, yyyy')}</td>
+                    <td className="p-4 text-sm text-on-surface-variant">
+                      {(review.createdAt && !isNaN(new Date(review.createdAt).getTime())) ? format(new Date(review.createdAt), 'MMM dd, yyyy') : '-'}
+                    </td>
                     <td className="p-4 flex justify-end gap-2">
                       <button onClick={() => setSelectedReview(review)} className="p-2 text-on-surface-variant hover:text-on-surface bg-white rounded transition-colors" title="View Details">
                         <HiEye className="w-4 h-4" />
@@ -175,7 +177,9 @@ const ReviewManagementPage = () => {
                 <div className="border-t border-2 border-black pt-4">
                   <div className="flex items-center gap-3 mb-2">
                     <StarRating rating={selectedReview.rating} />
-                    <span className="text-sm text-on-surface-variant">{format(new Date(selectedReview.createdAt), 'PPp')}</span>
+                    <span className="text-sm text-on-surface-variant">
+                      {(selectedReview.createdAt && !isNaN(new Date(selectedReview.createdAt).getTime())) ? format(new Date(selectedReview.createdAt), 'PPp') : ''}
+                    </span>
                   </div>
                   <h3 className="font-bold text-lg">{selectedReview.title}</h3>
                   <p className="text-on-surface-variant mt-2 whitespace-pre-wrap">{selectedReview.comment}</p>

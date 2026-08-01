@@ -141,7 +141,7 @@ const InventoryManagementPage = () => {
                       <tr key={item._id} className="border-b border-2 border-black hover:bg-white/50">
                         <td className="py-3 px-4">
                           <div className="flex items-center space-x-3">
-                            <img src={item.images?.[0] ? (item.images[0].startsWith('http') ? item.images[0] : `http://localhost:3001${item.images[0]}`) : 'https://via.placeholder.com/40x40?text=No+Image'} alt={item.name} className="w-10 h-10 rounded object-cover bg-white" />
+                            <img src={item.images?.[0] ? (item.images[0].startsWith('http') ? item.images[0] : `http://localhost:3001${item.images[0]}`) : 'https://picsum.photos/200'} alt={item.name} className="w-10 h-10 rounded object-cover bg-white" />
                             <span className="font-medium max-w-[200px] truncate">{item.name}</span>
                           </div>
                         </td>
