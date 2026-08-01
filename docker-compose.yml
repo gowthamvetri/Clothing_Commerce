@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Backend NestJS Service
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - MONGODB_URI=mongodb://mongo:27017/clothing_commerce
+      - JWT_SECRET=your_jwt_secret_key_here
+    depends_on:
+      - mongo
+    restart: always
+
+  # Frontend Vite/React Service
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    restart: always
+
+  # MongoDB Database Service
+  mongo:
+    image: mongo:6-jammy
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:
