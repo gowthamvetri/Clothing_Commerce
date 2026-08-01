@@ -17,7 +17,8 @@ const LoginPage = () => {
   const onSubmit = async (data) => {
     try {
       const response = await authService.login(data);
-      setAuth(response.data.user, response.data.token);
+      const token = response.data.access_token || response.data.token;
+      setAuth(response.data.user, token);
       toast.success('Login successful!');
       navigate('/');
     } catch (error) {

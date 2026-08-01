@@ -22,8 +22,10 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
     const payload = { email: user.email, sub: user._id, role: user.role };
+    const token = this.jwtService.sign(payload);
     return {
-      access_token: this.jwtService.sign(payload),
+      access_token: token,
+      token: token,
       user: { id: user._id, name: user.name, email: user.email, role: user.role }
     };
   }

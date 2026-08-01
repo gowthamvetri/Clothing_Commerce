@@ -21,7 +21,8 @@ const AdminLoginPage = () => {
     setIsLoading(true);
     try {
       const response = await authService.login(data);
-      const { user: userData, token } = response.data;
+      const token = response.data.access_token || response.data.token;
+      const userData = response.data.user;
       
       if (userData.role !== 'admin') {
         toast.error('Access denied. Administrator privileges required.');
