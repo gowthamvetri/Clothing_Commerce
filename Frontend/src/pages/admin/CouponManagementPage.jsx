@@ -38,7 +38,8 @@ const CouponManagementPage = () => {
       setValue('discountValue', coupon.discountValue);
       setValue('minOrderAmount', coupon.minOrderAmount);
       setValue('maxUses', coupon.maxUses);
-      setValue('expiresAt', coupon.expiresAt ? format(new Date(coupon.expiresAt), 'yyyy-MM-dd') : '');
+      const isDateValid = coupon.expiresAt && !isNaN(new Date(coupon.expiresAt).getTime());
+      setValue('expiresAt', isDateValid ? format(new Date(coupon.expiresAt), 'yyyy-MM-dd') : '');
       setValue('isActive', coupon.isActive);
     } else {
       reset({ discountType: 'percentage', isActive: true, expiresAt: '' });
@@ -80,11 +81,18 @@ const CouponManagementPage = () => {
     }
   };
 
+  const safeFormatDate = (dateVal, pattern = 'MMM dd, yyyy') => {
+    if (!dateVal) return 'No Expiry';
+    const d = new Date(dateVal);
+    if (isNaN(d.getTime())) return 'No Expiry';
+    return format(d, pattern);
+  };
+
   const getStatusBadge = (coupon) => {
     const now = new Date();
-    const expiry = new Date(coupon.expiresAt);
+    const expiry = coupon.expiresAt ? new Date(coupon.expiresAt) : null;
     if (!coupon.isActive) return <span className="badge badge-danger">Inactive</span>;
-    if (expiry < now) return <span className="badge badge-danger">Expired</span>;
+    if (expiry && !isNaN(expiry.getTime()) && expiry < now) return <span className="badge badge-danger">Expired</span>;
     if (coupon.usedCount >= coupon.maxUses) return <span className="badge badge-warning">Depleted</span>;
     return <span className="badge badge-success">Active</span>;
   };
@@ -133,7 +141,7 @@ const CouponManagementPage = () => {
                     <td className="p-4 text-on-surface-variant">
                       <span className="text-on-surface-variant">{coupon.usedCount}</span> / {coupon.maxUses}
                     </td>
-                    <td className="p-4">{format(new Date(coupon.expiresAt), 'MMM dd, yyyy')}</td>
+                    <td className="p-4">{safeFormatDate(coupon.expiresAt)}</td>
                     <td className="p-4">{getStatusBadge(coupon)}</td>
                     <td className="p-4 flex justify-end gap-2">
                       <button onClick={() => openModal(coupon)} className="p-2 text-on-surface-variant hover:text-primary-400 transition-colors">

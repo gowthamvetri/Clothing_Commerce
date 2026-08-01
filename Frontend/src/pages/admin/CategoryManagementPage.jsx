@@ -119,7 +119,7 @@ const CategoryManagementPage = () => {
                     <tr key={category._id} className="border-b border-2 border-black hover:bg-white/50">
                       <td className="py-3 px-4">
                         <img 
-                          src={category.image ? (category.image.startsWith('http') ? category.image : `http://localhost:3001${category.image}`) : 'https://via.placeholder.com/40x40?text=No+Image'} 
+                          src={category.image ? (category.image.startsWith('http') ? category.image : `http://localhost:3001${category.image}`) : 'https://picsum.photos/200'} 
                           alt={category.name} 
                           className="w-12 h-12 rounded object-cover bg-white"
                         />
