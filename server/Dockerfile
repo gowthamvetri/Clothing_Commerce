@@ -1,25 +1,18 @@
-# Stage 1: Build stage
-FROM node:20-alpine AS builder
+FROM node:20-alpine
+
 WORKDIR /app
 
+# Copy package info and install dependencies
 COPY package*.json ./
-RUN npm install --include=dev
+RUN npm install
 
+# Copy source files
 COPY . .
-RUN npx tsc
 
-# Stage 2: Production stage
-FROM node:20-alpine AS runner
-WORKDIR /app
+# Build TypeScript to dist
+RUN npx nest build || npx tsc
 
-ENV NODE_ENV=production
-
-COPY package*.json ./
-RUN npm install --only=production
-
-COPY --from=builder /app/dist ./dist
-
-# Create uploads folder if it doesn't exist
+# Ensure uploads directory exists
 RUN mkdir -p uploads
 
 EXPOSE 3001
