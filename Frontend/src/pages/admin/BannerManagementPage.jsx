@@ -32,8 +32,10 @@ const BannerManagementPage = () => {
   const openModal = (banner = null) => {
     setEditingBanner(banner);
     if (banner) {
+      const bannerImg = banner.image || banner.imageUrl || '';
       setValue('title', banner.title);
-      setValue('imageUrl', banner.imageUrl);
+      setValue('imageUrl', bannerImg);
+      setValue('image', bannerImg);
       setValue('link', banner.link);
       setValue('position', banner.position);
       setValue('sortOrder', banner.sortOrder);
@@ -52,11 +54,16 @@ const BannerManagementPage = () => {
 
   const onSubmit = async (formData) => {
     try {
+      const payload = {
+        ...formData,
+        image: formData.imageUrl || formData.image,
+        imageUrl: formData.imageUrl || formData.image,
+      };
       if (editingBanner) {
-        await bannerService.update(editingBanner._id, formData);
+        await bannerService.update(editingBanner._id, payload);
         toast.success('Banner updated successfully');
       } else {
-        await bannerService.create(formData);
+        await bannerService.create(payload);
         toast.success('Banner created successfully');
       }
       closeModal();
@@ -104,37 +111,41 @@ const BannerManagementPage = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {banners.map((banner) => (
-            <div key={banner._id} className="glass-card overflow-hidden flex flex-col">
-              <div className="relative h-48 bg-white">
-                <img 
-                  src={banner.imageUrl.startsWith('http') ? banner.imageUrl : `http://localhost:3001${banner.imageUrl}`} 
-                  alt={banner.title} 
-                  className="w-full h-full object-cover"
-                  onError={(e) => { e.target.src = 'https://picsum.photos/400/200'; }}
-                />
-                {!banner.isActive && (
-                  <div className="absolute top-2 right-2 badge badge-danger">Inactive</div>
-                )}
-                <div className="absolute top-2 left-2 badge badge-primary capitalize">{banner.position}</div>
-              </div>
-              <div className="p-4 flex-1 flex flex-col">
-                <h3 className="font-bold text-lg mb-1 line-clamp-1">{banner.title}</h3>
-                <p className="text-sm text-on-surface-variant mb-4 line-clamp-1 truncate">{banner.link || 'No link'}</p>
-                <div className="flex justify-between items-center mt-auto">
-                  <span className="text-xs text-on-surface-variant">Order: {banner.sortOrder}</span>
-                  <div className="flex gap-2">
-                    <button onClick={() => openModal(banner)} className="p-2 bg-white rounded hover:text-primary-400 transition-colors">
-                      <HiPencil className="w-4 h-4" />
-                    </button>
-                    <button onClick={() => handleDelete(banner._id)} className="p-2 bg-white rounded hover:text-red-400 transition-colors">
-                      <HiTrash className="w-4 h-4" />
-                    </button>
+          {banners.map((banner) => {
+            const imgSrc = banner.image || banner.imageUrl || '';
+            const displaySrc = imgSrc ? (imgSrc.startsWith('http') ? imgSrc : `http://localhost:3001${imgSrc}`) : 'https://picsum.photos/400/200';
+            return (
+              <div key={banner._id} className="glass-card overflow-hidden flex flex-col">
+                <div className="relative h-48 bg-white">
+                  <img 
+                    src={displaySrc} 
+                    alt={banner.title} 
+                    className="w-full h-full object-cover"
+                    onError={(e) => { e.target.src = 'https://picsum.photos/400/200'; }}
+                  />
+                  {!banner.isActive && (
+                    <div className="absolute top-2 right-2 badge badge-danger">Inactive</div>
+                  )}
+                  <div className="absolute top-2 left-2 badge badge-primary capitalize">{banner.position}</div>
+                </div>
+                <div className="p-4 flex-1 flex flex-col">
+                  <h3 className="font-bold text-lg mb-1 line-clamp-1">{banner.title}</h3>
+                  <p className="text-sm text-on-surface-variant mb-4 line-clamp-1 truncate">{banner.link || 'No link'}</p>
+                  <div className="flex justify-between items-center mt-auto">
+                    <span className="text-xs text-on-surface-variant">Order: {banner.sortOrder}</span>
+                    <div className="flex gap-2">
+                      <button onClick={() => openModal(banner)} className="p-2 bg-white rounded hover:text-primary-400 transition-colors">
+                        <HiPencil className="w-4 h-4" />
+                      </button>
+                      <button onClick={() => handleDelete(banner._id)} className="p-2 bg-white rounded hover:text-red-400 transition-colors">
+                        <HiTrash className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
