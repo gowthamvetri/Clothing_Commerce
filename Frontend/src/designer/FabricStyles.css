@@ -1,0 +1,668 @@
+/* Fabric Catalog & Detail Styles - Neo-Brutalist Theme */
+
+/* --- Typography and Base overrides for Fabric pages --- */
+.fabric-catalog, .fabric-detail {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--color-on-surface, #191c1d);
+  background: var(--color-surface, #f8f9fa);
+  height: 100%;
+  display: flex;
+}
+
+/* --- Fabric Catalog --- */
+.fc-sidebar {
+  width: 280px;
+  background: #ffffff;
+  border-right: 4px solid #000;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.fc-sidebar-header {
+  background: var(--color-primary-container, #2ecc71);
+  color: #000;
+  padding: 1.5rem;
+  font-weight: 900;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  border-bottom: 4px solid #000;
+}
+
+.fc-categories {
+  padding: 1.5rem;
+}
+
+.fc-cat-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fc-cat-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.fc-cat-btn:hover {
+  background: var(--color-surface-container, #edeeef);
+  border-color: #000;
+}
+
+.fc-cat-btn.active {
+  background: var(--color-primary-container, #2ecc71);
+  color: #000;
+  border-color: #000;
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.fc-main {
+  flex: 1;
+  padding: 2rem;
+  background: var(--color-surface-low, #f3f4f5);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  overflow-y: auto;
+}
+
+.fc-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  border: 4px solid #000;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.fc-search-group, .fc-sort-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fc-label {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #000;
+  text-transform: uppercase;
+}
+
+.fc-input, .fc-select {
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+  background: #ffffff;
+  transition: all 0.2s;
+}
+
+.fc-input:focus, .fc-select:focus {
+  border-color: var(--color-primary, #006d37);
+  box-shadow: 4px 4px 0px 0px var(--color-primary, #006d37);
+}
+
+.fc-search-input {
+  width: 300px;
+}
+
+.fc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.fc-card {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid #000;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0px 0px #000;
+}
+
+.fc-card-sku {
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #000;
+  border-bottom: 2px solid #000;
+}
+
+.fc-card-img-wrap {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-bottom: 2px solid #000;
+}
+
+.fc-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.fc-card:hover .fc-card-img {
+  transform: scale(1.05);
+}
+
+.fc-card-info {
+  padding: 1.5rem;
+}
+
+.fc-card-title {
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #000;
+}
+
+.fc-card-author {
+  font-size: 0.9rem;
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.fc-card-author span {
+  text-decoration: underline;
+  color: var(--color-primary, #006d37);
+  font-weight: 800;
+}
+
+.fc-card-likes {
+  font-size: 0.9rem;
+  color: #000;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* --- Fabric Detail --- */
+.fabric-detail {
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.fd-header {
+  padding: 1.5rem 3rem;
+  background: #ffffff;
+  border-bottom: 4px solid #000;
+}
+
+.fd-back-btn {
+  background: var(--color-secondary-container, #fed023);
+  border: 2px solid #000;
+  border-radius: 8px;
+  color: #000;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.2s;
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.fd-back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.fd-content {
+  display: flex;
+  flex: 1;
+  padding: 3rem;
+  gap: 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.fd-preview-col {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.fd-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1;
+  background: #ffffff;
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0px 0px #000;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.fd-ruler-h, .fd-ruler-v {
+  position: absolute;
+  background: #f1f5f9 url('data:image/svg+xml;utf8,<svg width="10" height="10" xmlns="http://www.w3.org/2000/svg"><path d="M0,10 L0,5" stroke="%23cbd5e1" stroke-width="1"/></svg>') repeat-x;
+  z-index: 2;
+}
+
+.fd-ruler-h {
+  top: 0; left: 20px; right: 0; height: 20px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.fd-ruler-v {
+  top: 20px; left: 0; bottom: 0; width: 20px;
+  background-repeat: repeat-y;
+  background-image: url('data:image/svg+xml;utf8,<svg width="10" height="10" xmlns="http://www.w3.org/2000/svg"><path d="M10,0 L5,0" stroke="%23cbd5e1" stroke-width="1"/></svg>');
+  border-right: 1px solid #cbd5e1;
+}
+
+.fd-canvas {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+}
+
+.fd-options-col {
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fd-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #000;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.fd-meta {
+  font-size: 1.1rem;
+  color: #000;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.fd-accent-text {
+  color: var(--color-error, #ba1a1a);
+  font-style: italic;
+  font-weight: 800;
+}
+
+.fd-action-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.fd-btn {
+  padding: 0.8rem 1.5rem;
+  font-weight: 800;
+  border-radius: 8px;
+  border: 2px solid #000;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.fd-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+.fd-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0px 0px 0px 0px #000;
+}
+
+.fd-btn-group {
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.fd-btn-group .fd-btn {
+  border-radius: 0;
+  border: none;
+  border-right: 2px solid #000;
+  box-shadow: none;
+}
+.fd-btn-group .fd-btn:hover { transform: none; box-shadow: none; }
+.fd-btn-group .fd-btn:last-child { border-right: none; }
+
+.fd-btn-red {
+  background: var(--color-error, #ba1a1a);
+  color: white;
+}
+
+.fd-btn-dark {
+  background: #000;
+  color: white;
+}
+
+.fd-btn-red-dark {
+  background: #8c0f0f;
+  color: white;
+  padding: 0 1rem;
+}
+
+.fd-resolution-box {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.fd-thumb {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #000;
+}
+
+.fd-dpi {
+  flex: 1;
+  border: 2px solid #000;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-primary-container, #2ecc71);
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.fd-dpi-val {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #000;
+}
+
+.fd-dpi-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #000;
+}
+
+.fd-section {
+  border-top: 2px solid #000;
+  padding-top: 1.5rem;
+}
+
+.fd-section-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #000;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.fd-slider-wrap {
+  width: 100%;
+}
+
+.fd-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  color: #000;
+  font-weight: 800;
+}
+
+.fd-slider-val-badge {
+  background: #000;
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+}
+
+.fd-slider {
+  width: 100%;
+  accent-color: var(--color-primary, #006d37);
+  height: 8px;
+  background: #000;
+  border-radius: 4px;
+  outline: none;
+}
+
+.fd-layout-controls {
+  display: flex;
+  gap: 2rem;
+}
+
+.fd-layouts, .fd-rotate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.fd-sublabel {
+  font-size: 0.85rem;
+  color: #000;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.fd-layout-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.fd-layout-btn, .fd-rotate-btn {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #000;
+  background: #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-weight: 800;
+  color: #000;
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.fd-layout-btn:hover, .fd-rotate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.fd-layout-btn.active {
+  background: var(--color-secondary-container, #fed023);
+}
+
+.hd-grid, .hb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 0.5rem;
+  gap: 2px;
+}
+
+.fd-pricing-box {
+  background: #ffffff;
+  border: 4px solid #000;
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.fd-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fd-form-group label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #000;
+}
+
+.fd-form-group select {
+  padding: 0.8rem;
+  border: 2px solid #000;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.fd-cart-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.fd-qty-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fd-qty-label {
+  font-weight: 800;
+  color: #000;
+}
+
+.fd-qty-input {
+  width: 70px;
+  padding: 0.6rem;
+  border: 2px solid #000;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.fd-unit {
+  color: #000;
+  font-weight: 700;
+}
+
+.fd-price {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #000;
+}
+
+.fd-bulk-msg {
+  font-size: 0.9rem;
+  color: #000;
+  font-weight: 600;
+}
+
+.fd-bulk-msg a, .fd-terms a {
+  color: var(--color-primary, #006d37);
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.fd-terms {
+  font-size: 0.85rem;
+  color: #000;
+  font-weight: 600;
+  background: var(--color-surface-container, #edeeef);
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 2px solid #000;
+}
+
+.fd-add-to-cart {
+  width: 100%;
+  padding: 1.2rem;
+  background: var(--color-primary-container, #2ecc71);
+  color: #000;
+  border: 2px solid #000;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.fd-add-to-cart:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+.fd-add-to-cart:active {
+  transform: translateY(2px);
+  box-shadow: 0px 0px 0px 0px #000;
+}
+
+.fd-bottom-info {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2.5rem;
+  background: #ffffff;
+  border-top: 4px solid #000;
+}
+
+.fd-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: #000;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s;
+  padding: 1rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+
+.fd-info-card:hover {
+  border-color: #000;
+  background: var(--color-secondary-container, #fed023);
+  box-shadow: 4px 4px 0px 0px #000;
+  transform: translateY(-4px);
+}
+
+.fd-icon {
+  font-size: 2.5rem;
+}

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply bg-background text-on-background;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-container;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-on-surface rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-bold tracking-tight text-on-surface;
+  }
+}
+
+@layer components {
+  /* Organic Shapes & Neo-Brutalist Cards */
+  .glass-card, .brutal-card {
+    @apply bg-white border-2 border-black rounded-[24px] shadow-none overflow-hidden transition-all duration-300;
+  }
+  
+  .glass-card:hover, .brutal-card:hover {
+    @apply shadow-brutal -translate-y-1;
+  }
+
+  /* Text & Labels */
+  .gradient-text {
+    @apply text-on-surface; /* No gradient in Neo-brutalism, bold black instead */
+  }
+
+  .label-text {
+    @apply font-label text-on-surface-variant font-bold tracking-wide text-sm uppercase;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-primary-container text-black font-extrabold py-3 px-8 rounded-full border-2 border-black
+           shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]
+           active:translate-y-1 active:shadow-none transition-all duration-200 
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+  }
+
+  .btn-secondary {
+    @apply bg-white text-black font-extrabold py-3 px-8 rounded-full border-2 border-black
+           shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:bg-surface-container transition-all duration-200 
+           active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply bg-error-container text-on-error-container font-extrabold py-3 px-8 rounded-full border-2 border-black
+           shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]
+           active:translate-y-1 active:shadow-none transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-surface-container text-on-surface font-extrabold py-3 px-8 
+           rounded-full transition-all duration-200;
+  }
+
+  /* Inputs */
+  .input-field {
+    @apply w-full bg-white border-2 border-black rounded-xl px-4 py-3 
+           text-on-surface placeholder-on-surface-variant font-label transition-all duration-200
+           focus:outline-none focus:border-primary-container focus:shadow-[4px_4px_0px_0px_rgba(46,204,113,1)] focus:ring-0;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold font-label border-2 border-black uppercase tracking-wider;
+  }
+
+  .badge-primary {
+    @apply bg-primary-container text-black;
+  }
+
+  .badge-success {
+    @apply bg-primary text-white;
+  }
+
+  .badge-warning {
+    @apply bg-secondary-container text-black;
+  }
+
+  .badge-danger {
+    @apply bg-error-container text-on-error-container;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-surface-high rounded-xl animate-pulse;
+  }
+
+  /* Page container */
+  .page-container {
+    @apply w-full mx-auto px-[24px] lg:px-[40px] py-[40px] md:max-w-7xl;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-3xl md:text-5xl font-black text-on-surface mb-6 tracking-tight;
+  }
+
+  /* Admin table */
+  .admin-table {
+    @apply w-full border-collapse border-2 border-black bg-white rounded-xl overflow-hidden;
+  }
+  .admin-table th {
+    @apply px-4 py-4 text-left font-label font-bold text-on-surface uppercase tracking-wider border-b-2 border-black bg-surface-low;
+  }
+  .admin-table td {
+    @apply px-4 py-4 text-sm text-on-surface-variant border-b border-surface-high font-sans font-medium;
+  }
+  .admin-table tbody tr {
+    @apply hover:bg-surface-container transition-colors;
+  }
+}
